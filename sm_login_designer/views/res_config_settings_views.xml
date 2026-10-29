@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_sm_login_designer" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.sm.login.designer</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@id='companies']" position="after">
+                <block title="Login Page Style" name="sm_login_style_block">
+                    <setting id="sm_login_alignment_setting" string="Login Page Alignment"
+                             help="Where the login form sits on the page.">
+                        <field name="sm_login_alignment" widget="radio" class="mt16"/>
+                    </setting>
+                    <setting id="sm_login_bg_type_setting" string="Background Type"
+                             help="Choose how the background of the login page is set. It is applied as soon as you save.">
+                        <field name="sm_login_bg_type" widget="radio" class="mt16"/>
+                    </setting>
+                    <setting id="sm_login_bg_color_setting" string="Background Color"
+                             help="Pick the colour of the login page background."
+                             invisible="sm_login_bg_type != 'color'">
+                        <field name="sm_login_bg_color" widget="color" class="mt16"/>
+                    </setting>
+                    <setting id="sm_login_bg_image_setting" string="Background Image"
+                             help="Upload a picture from your computer: click the picture box below to choose a JPG, PNG or WebP file. Large pictures are resized automatically."
+                             invisible="sm_login_bg_type != 'image'">
+                        <field name="sm_login_bg_image" widget="image" class="mt16" options="{'size': [320, 180]}"/>
+                    </setting>
+                    <setting id="sm_login_bg_url_setting" string="Background Image URL"
+                             help="Full https:// link to a picture. Only http(s) and site-relative addresses are accepted."
+                             invisible="sm_login_bg_type != 'url'">
+                        <field name="sm_login_bg_url" placeholder="https://example.com/background.jpg" class="o_light_label mt16 w-100"/>
+                    </setting>
+                    <setting id="sm_login_card_style_setting" string="Card Style"
+                             help="Frosted Glass is a translucent card with dark text. Dark is a dark card with light text.">
+                        <field name="sm_login_card_style" widget="radio" class="mt16"/>
+                    </setting>
+                    <setting id="sm_login_radius_setting" string="Corner Style"
+                             help="How round the corners of the card, the fields and the buttons are.">
+                        <field name="sm_login_radius" widget="radio" class="mt16"/>
+                    </setting>
+                    <setting id="sm_login_accent_setting" string="Custom Accent Color"
+                             help="By default the login page uses your database's brand colour. Turn this on to choose another colour for the button, links, card edge and focus ring.">
+                        <field name="sm_login_accent_custom"/>
+                        <div class="content-group" invisible="not sm_login_accent_custom">
+                            <div class="mt16">
+                                <field name="sm_login_accent" widget="color"/>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="sm_login_headline_setting" string="Welcome Title"
+                             help="A greeting shown above the form. Leave empty to hide it.">
+                        <field name="sm_login_headline" placeholder="Welcome back" class="o_light_label mt16 w-100"/>
+                    </setting>
+                    <setting id="sm_login_tagline_setting" string="Welcome Message"
+                             help="A short line under the title. Leave empty to hide it.">
+                        <field name="sm_login_tagline" placeholder="Sign in to continue to your workspace" class="o_light_label mt16 w-100"/>
+                    </setting>
+                    <setting id="sm_login_show_logo_setting" string="Show Company Logo"
+                             help="Display the company logo above the form.">
+                        <field name="sm_login_show_logo"/>
+                    </setting>
+                    <setting id="sm_login_hide_db_setting" string="Hide 'Manage Databases' Link"
+                             help="Remove the link to the database manager from the footer of the login page.">
+                        <field name="sm_login_hide_db_manager"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

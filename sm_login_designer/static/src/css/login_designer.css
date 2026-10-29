@@ -1,0 +1,335 @@
+/* Login Page Style
+ * Every rule is scoped to .sm-login so nothing else in the frontend is touched.
+ * The server picks the look with modifier classes (alignment, background, card
+ * style, corners, effects) and sets a few validated values inline (background,
+ * accent colour). Everything else is plain CSS and follows
+ * the database's brand colour (--bs-primary) unless a custom accent is set.
+ */
+
+.sm-login {
+    --sm-brand: var(--bs-primary, #714b67);
+    --sm-on-brand: #fff;
+    --sm-brand-light: color-mix(in srgb, var(--sm-brand) 86%, #fff);
+    --sm-brand-tint: color-mix(in srgb, var(--sm-brand) 12%, #fff);
+    --sm-radius: 1.15rem;
+    --sm-control-radius: .7rem;
+    /* card palette (Frosted Glass is the default) */
+    --sm-card-bg: rgba(255, 255, 255, .9);
+    --sm-card-border: rgba(255, 255, 255, .7);
+    --sm-card-shadow: 0 30px 70px -26px rgba(15, 23, 42, .6), 0 2px 6px rgba(15, 23, 42, .1), inset 0 1px 0 rgba(255, 255, 255, .85);
+    --sm-card-blur: blur(18px) saturate(150%);
+    --sm-text: #1f2937;
+    --sm-label: #344054;
+    --sm-muted: #667085;
+    --sm-line: rgba(15, 23, 42, .14);
+    --sm-logo-maxh: clamp(48px, 17vh, 132px); /* tallest the logo may be; shrinks on short windows */
+    --sm-field-bg: rgba(255, 255, 255, .82);
+    --sm-field-focus-bg: #fff;
+    --sm-link: var(--sm-brand);
+
+    position: fixed;
+    inset: 0;
+    z-index: 1050;
+    display: flex;
+    padding: clamp(.4rem, 2vh, 1.5rem);
+    overflow-x: hidden;
+    overflow-y: auto;
+    isolation: isolate;
+    background-color: #eef1f6;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+}
+/* no background chosen: a soft wash of the brand colour */
+.sm-login--bg-default {
+    background-image: linear-gradient(135deg, var(--sm-brand-tint), #eef1f6 55%, color-mix(in srgb, var(--sm-brand) 7%, #fff));
+}
+
+/* ---------- Card styles ---------- */
+.sm-login--card-dark {
+    --sm-card-bg: rgba(14, 17, 31, .84);
+    --sm-card-border: rgba(255, 255, 255, .14);
+    --sm-card-shadow: 0 30px 70px -26px rgba(0, 0, 0, .75), inset 0 1px 0 rgba(255, 255, 255, .08);
+    --sm-text: #eef1f8;
+    --sm-label: #c3cad9;
+    --sm-muted: #9aa5bd;
+    --sm-line: rgba(255, 255, 255, .18);
+    --sm-field-bg: rgba(255, 255, 255, .07);
+    --sm-field-focus-bg: rgba(255, 255, 255, .11);
+    --sm-link: color-mix(in srgb, var(--sm-brand) 55%, #fff);
+}
+
+/* ---------- Corner style (Rounded is the default) ---------- */
+.sm-login--radius-sharp { --sm-radius: .35rem; --sm-control-radius: .25rem; }
+
+/* ---------- Ambient decoration (colour and default backgrounds) ---------- */
+.sm-login--bg-default::before,
+.sm-login--bg-color::before { /* light glow, top right */
+    content: "";
+    position: fixed;
+    z-index: -1;
+    top: -20vmax;
+    right: -14vmax;
+    width: 54vmax;
+    height: 54vmax;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 35%, rgba(255, 255, 255, .42), rgba(255, 255, 255, 0) 66%);
+    box-shadow: 0 0 0 5vmax rgba(255, 255, 255, .05), 0 0 0 11vmax rgba(255, 255, 255, .035);
+    pointer-events: none;
+}
+.sm-login--bg-default::after,
+.sm-login--bg-color::after { /* brand-tinted glow and a dot grid, bottom left */
+    content: "";
+    position: fixed;
+    z-index: -1;
+    left: -16vmax;
+    bottom: -22vmax;
+    width: 58vmax;
+    height: 58vmax;
+    border-radius: 50%;
+    background:
+        radial-gradient(rgba(255, 255, 255, .55) 1.3px, transparent 1.6px) 0 0 / 22px 22px,
+        radial-gradient(circle at 60% 40%, color-mix(in srgb, var(--sm-brand) 38%, transparent), transparent 66%);
+    -webkit-mask-image: radial-gradient(circle, #000 30%, transparent 68%);
+    mask-image: radial-gradient(circle, #000 30%, transparent 68%);
+    pointer-events: none;
+}
+/* ---------- Photo backgrounds ---------- */
+.sm-login__bg { /* the picture: a lazy image layer, so it never delays the login form */
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+}
+/* only ever painted when the picture could not be loaded: covers the browser's broken-image
+   icon, so the page just shows its plain backdrop */
+.sm-login__bg::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: #eef1f6;
+}
+.sm-login--bg-image::after { /* a gentle vignette so the card stands out */
+    content: "";
+    position: fixed;
+    z-index: -1;
+    inset: 0;
+    background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0) 38%, rgba(0, 0, 0, .3) 100%);
+    pointer-events: none;
+}
+
+/* ---------- Card ---------- */
+.sm-login__card {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 30rem;
+    margin: auto; /* centres the card both ways and stays safe when the page scrolls */
+    padding: clamp(.9rem, 3.3vh, 2.1rem) 2.4rem clamp(.6rem, 2.2vh, 1.25rem);
+    overflow: hidden;
+    color: var(--sm-text);
+    border: 1px solid var(--sm-card-border);
+    border-radius: var(--sm-radius);
+    background: var(--sm-card-bg);
+    -webkit-backdrop-filter: var(--sm-card-blur);
+    backdrop-filter: var(--sm-card-blur);
+    box-shadow: var(--sm-card-shadow);
+}
+.sm-login__card::before { /* accent edge */
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 5px;
+    background: linear-gradient(90deg, var(--sm-brand), var(--sm-brand-light) 55%, var(--sm-brand));
+}
+.sm-login__logo {
+    margin-bottom: clamp(.5rem, 2.5vh, 1.6rem);
+    text-align: center;
+}
+.sm-login__logo::after { /* small ornament under the logo */
+    content: "";
+    display: block;
+    width: 2.6rem;
+    height: 3px;
+    margin: clamp(.4rem, 1.4vh, 1.1rem) auto 0;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--sm-brand), var(--sm-brand-light));
+    opacity: .85;
+}
+.sm-login__logo img { height: auto; max-width: 90%; max-height: var(--sm-logo-maxh); object-fit: contain; }
+/* company logos are usually drawn for light backgrounds: give them a plate on the dark card */
+.sm-login--card-dark .sm-login__logo img {
+    padding: .5rem 1rem;
+    border-radius: var(--sm-control-radius);
+    background: rgba(255, 255, 255, .94);
+}
+.sm-login__heading { margin-bottom: clamp(.5rem, 2.2vh, 1.4rem); text-align: center; }
+.sm-login__logo + .sm-login__heading { margin-top: -.3rem; }
+.sm-login__title {
+    margin: 0 0 .3rem;
+    font-size: clamp(1.1rem, 2.8vh, 1.45rem);
+    font-weight: 700;
+    letter-spacing: -.01em;
+    line-height: 1.25;
+    color: var(--sm-text);
+}
+.sm-login__subtitle { margin: 0; font-size: clamp(.8rem, 1.9vh, .92rem); color: var(--sm-muted); }
+.sm-login__footer {
+    margin-top: clamp(.5rem, 2vh, 1.5rem);
+    padding-top: clamp(.35rem, 1.3vh, 1rem);
+    border-top: 1px solid var(--sm-line);
+    text-align: center;
+    font-size: .8rem;
+    color: var(--sm-muted);
+}
+.sm-login__footer-link { color: inherit; text-decoration: none; transition: color .15s ease; }
+.sm-login__footer-link:hover { color: var(--sm-link); text-decoration: none; }
+.sm-login__footer-dot { margin: 0 .35rem; }
+
+/* ---------- Form ---------- */
+/* the website module pins these forms to 300px with a 50px margin */
+.sm-login .oe_login_form,
+.sm-login .oe_signup_form,
+.sm-login .oe_reset_password_form,
+.sm-login form {
+    max-width: none;
+    margin: 0;
+}
+.sm-login .form-label,
+.sm-login label { margin-bottom: clamp(.15rem, .6vh, .5rem); font-weight: 600; font-size: .85rem; color: var(--sm-label); }
+.sm-login .form-control {
+    padding: clamp(.35rem, 1.2vh, .7rem) .9rem;
+    color: var(--sm-text);
+    border: 1px solid var(--sm-line);
+    border-radius: var(--sm-control-radius);
+    background-color: var(--sm-field-bg);
+    transition: border-color .15s ease, box-shadow .15s ease, background-color .15s ease;
+}
+.sm-login .form-control::placeholder { color: var(--sm-muted); opacity: .8; }
+.sm-login .form-control:focus {
+    color: var(--sm-text);
+    border-color: var(--sm-brand);
+    background-color: var(--sm-field-focus-bg);
+    box-shadow: 0 0 0 .25rem color-mix(in srgb, var(--sm-brand) 22%, transparent);
+}
+/* field icons: simple stroke icons drawn as inline SVG */
+.sm-login input[name="login"],
+.sm-login input[name="password"],
+.sm-login input[name="confirm_password"],
+.sm-login input[name="new_password"] {
+    padding-left: 2.6rem;
+    background-repeat: no-repeat;
+    background-position: .9rem center;
+    background-size: 1.1rem 1.1rem;
+}
+.sm-login input[name="login"] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2398a2b3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='5' width='18' height='14' rx='3'/%3E%3Cpath d='m4 8 8 6 8-6'/%3E%3C/svg%3E");
+}
+.sm-login input[name="password"],
+.sm-login input[name="confirm_password"],
+.sm-login input[name="new_password"] {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2398a2b3' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='5' y='11' width='14' height='9' rx='2.5'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E");
+}
+.sm-login .input-group > .form-control { border-top-right-radius: 0; border-bottom-right-radius: 0; }
+.sm-login .input-group > .btn {
+    color: var(--sm-muted);
+    border-color: var(--sm-line);
+    border-radius: 0 var(--sm-control-radius) var(--sm-control-radius) 0;
+    background-color: var(--sm-field-bg);
+}
+.sm-login .btn { border-radius: var(--sm-control-radius); }
+.sm-login .btn-primary {
+    padding: clamp(.45rem, 1.35vh, .75rem) 1rem;
+    border: 0;
+    font-weight: 600;
+    letter-spacing: .01em;
+    color: var(--sm-on-brand);
+    background-image: linear-gradient(135deg, var(--sm-brand), var(--sm-brand-light));
+    box-shadow: 0 14px 26px -12px color-mix(in srgb, var(--sm-brand) 85%, transparent);
+    transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+.sm-login .btn-primary:hover,
+.sm-login .btn-primary:focus-visible {
+    color: var(--sm-on-brand);
+    filter: brightness(1.06);
+    transform: translateY(-1px);
+    box-shadow: 0 18px 30px -12px color-mix(in srgb, var(--sm-brand) 90%, transparent);
+}
+.sm-login .btn-primary:active { transform: translateY(0); }
+.sm-login .btn-link,
+.sm-login .sm-login__body a:not(.btn) { color: var(--sm-link); }
+.sm-login .alert { border-radius: var(--sm-control-radius); font-size: .9rem; }
+.sm-login .list-group-item {
+    color: var(--sm-text);
+    border-color: var(--sm-line);
+    background-color: var(--sm-field-bg);
+}
+.sm-login .text-muted { color: var(--sm-muted) !important; }
+/* Bootstrap's border utilities are !important, so the card palette needs to be too */
+.sm-login .border,
+.sm-login .border-top,
+.sm-login hr { border-color: var(--sm-line) !important; }
+
+/* ---------- Alignment ---------- */
+.sm-login--default .sm-login__card { margin-top: clamp(.25rem, 5vh, 3rem); margin-bottom: auto; } /* like the standard page: top, centred */
+@media (min-width: 768px) { /* on phones the card is always centred */
+    .sm-login--left .sm-login__card { margin-left: clamp(0rem, 6vw, 7rem); margin-right: auto; }
+    .sm-login--right .sm-login__card { margin-right: clamp(0rem, 6vw, 7rem); margin-left: auto; }
+}
+@media (max-width: 575.98px) {
+    .sm-login { padding: clamp(.4rem, 1.6vh, .75rem); }
+    .sm-login--default .sm-login__card { margin-top: clamp(.25rem, 3vh, 1.5rem); }
+    .sm-login__card { padding: clamp(.9rem, 3vh, 1.7rem) 1.25rem clamp(.6rem, 2vh, 1.1rem); }
+}
+
+/* ---------- Fit the window ----------
+ * The card's vertical spacing shrinks with the window height so the page does not
+ * need to scroll on laptop screens. The stock form uses Bootstrap spacing utilities
+ * (mb-3, pt-3, my-3, mt-2, py-2), which are !important, so they are overridden here.
+ */
+.sm-login .mb-3 { margin-bottom: clamp(.45rem, 1.7vh, 1rem) !important; }
+.sm-login .oe_login_buttons { padding-top: clamp(.3rem, 1.2vh, 1rem) !important; }
+.sm-login .oe_login_buttons .mt-2 { margin-top: clamp(.15rem, .6vh, .5rem) !important; }
+.sm-login .o_login_auth em { margin-block: clamp(.2rem, 1vh, 1rem) !important; }
+.sm-login .o_login_auth .list-group-item { padding-block: clamp(.25rem, 1vh, .5rem) !important; }
+/* the sign-up form has four fields: tighten the header and the gaps a little more */
+.sm-login:has(.oe_signup_form) .sm-login__logo { margin-bottom: clamp(.4rem, 1.6vh, 1rem); }
+.sm-login:has(.oe_signup_form) .sm-login__logo::after { display: none; }
+.sm-login:has(.oe_signup_form) { --sm-logo-maxh: clamp(30px, 6vh, 56px); }
+.sm-login:has(.oe_signup_form) .mb-3 { margin-bottom: clamp(.3rem, 1.1vh, .8rem) !important; }
+.sm-login:has(.oe_signup_form) .form-control { padding-block: clamp(.3rem, 1vh, .55rem); }
+@media (max-height: 560px) {
+    .sm-login__logo::after { display: none; }
+    .sm-login__logo { margin-bottom: .4rem; }
+    .sm-login { --sm-logo-maxh: 52px; }
+}
+
+/* Short and wide screens (phones held sideways): logo and welcome text on the left,
+ * the form on the right, so the card stays within the window. */
+@media (max-height: 480px) and (min-width: 600px) {
+    .sm-login__card {
+        display: grid;
+        grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+        grid-template-rows: auto auto 1fr;
+        column-gap: 1.6rem;
+        max-width: min(46rem, 100%);
+        padding-top: .9rem;
+        padding-bottom: .6rem;
+    }
+    .sm-login__logo { grid-column: 1; grid-row: 1; align-self: end; margin-bottom: .5rem; }
+    .sm-login__heading { grid-column: 1; grid-row: 2; align-self: start; margin: 0; }
+    .sm-login__body { grid-column: 2; grid-row: 1 / 4; align-self: center; }
+    .sm-login__footer { grid-column: 1; grid-row: 3; align-self: end; margin-top: .5rem; }
+    .sm-login { --sm-logo-maxh: 64px; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+    .sm-login .btn-primary { transition: none; }
+    .sm-login .btn-primary:hover,
+    .sm-login .btn-primary:focus-visible { transform: none; }
+}

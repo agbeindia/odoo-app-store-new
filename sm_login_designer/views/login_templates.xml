@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Priority 99 so this runs after other inheritances of the layout (the
+         website module swaps the whole outer t-call at priority 20). The
+         original card is only hidden, never removed. -->
+    <template id="login_layout" inherit_id="web.login_layout" name="Login Page Style" priority="99">
+        <xpath expr="(//div[hasclass('container')] | //div[hasclass('oe_website_login_container')])[1]" position="before">
+            <!-- no database selected yet (database selector): nothing to read -->
+            <t t-set="sm_login" t-value="request.env and request.env['sm.login.design']._get_design() or {}"/>
+        </xpath>
+        <xpath expr="(//div[hasclass('container')] | //div[hasclass('oe_website_login_container')])[1]" position="attributes">
+            <attribute name="t-if">not sm_login</attribute>
+        </xpath>
+        <xpath expr="(//div[hasclass('container')] | //div[hasclass('oe_website_login_container')])[1]" position="after">
+            <div t-if="sm_login"
+                 t-att-class="sm_login['classes']"
+                 t-att-style="sm_login['style'] or None">
+                <img t-if="sm_login['bg_image_url']" class="sm-login__bg" t-att-src="sm_login['bg_image_url']"
+                     alt="" aria-hidden="true" loading="lazy" decoding="async"/>
+                <div class="sm-login__card">
+                    <div t-if="sm_login['show_logo']" class="sm-login__logo">
+                        <img t-att-src="sm_login['logo_url'] or ('/web/binary/company_logo' + (('?dbname=' + db) if db else ''))"
+                             t-att-style="sm_login['logo_style'] or None" loading="lazy" decoding="async" alt="Logo"/>
+                    </div>
+                    <div t-if="sm_login['headline'] or sm_login['tagline']" class="sm-login__heading">
+                        <h1 t-if="sm_login['headline']" class="sm-login__title" t-out="sm_login['headline']"/>
+                        <p t-if="sm_login['tagline']" class="sm-login__subtitle" t-out="sm_login['tagline']"/>
+                    </div>
+                    <div class="sm-login__body">
+                        <t t-out="0"/>
+                    </div>
+                    <div class="sm-login__footer" t-if="not disable_footer">
+                        <t t-if="not disable_database_manager and not sm_login['hide_db_manager']">
+                            <a class="sm-login__footer-link" href="/web/database/manager">Manage Databases</a>
+                            <span class="sm-login__footer-dot" aria-hidden="true">&#183;</span>
+                        </t>
+                        <a class="sm-login__footer-link" href="https://www.odoo.com?utm_source=db&amp;utm_medium=auth" target="_blank">Powered by <span>Odoo</span></a>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+</odoo>
