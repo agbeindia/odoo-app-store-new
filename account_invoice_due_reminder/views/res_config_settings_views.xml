@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.account.invoice.due.reminder</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="account.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='pay_invoice_online_setting_container']" position="after">
+                <block title="Payment Reminders" id="account_invoice_due_reminder_setting_container">
+                    <setting id="account_invoice_due_reminder_setting"
+                             string="Due Soon Reminders"
+                             help="Automatically email customers a few days before their invoice is due. Each invoice is reminded once per due date; paid invoices are skipped.">
+                        <field name="due_reminder_enabled"/>
+                        <div class="content-group mt16" invisible="not due_reminder_enabled">
+                            <div class="d-flex align-items-baseline gap-2 mt8">
+                                <label for="due_reminder_days" string="Send" class="o_light_label"/>
+                                <field name="due_reminder_days" class="oe_inline" style="width: 4rem;"
+                                       required="due_reminder_enabled"/>
+                                <span>days before the due date</span>
+                            </div>
+                            <div class="d-flex align-items-baseline gap-2 mt8">
+                                <label for="due_reminder_template_id" string="Email Template" class="o_light_label text-nowrap"/>
+                                <field name="due_reminder_template_id" class="oe_inline" style="min-width: 17rem;"
+                                       required="due_reminder_enabled"
+                                       context="{'default_model': 'account.move'}"/>
+                            </div>
+                            <div class="d-flex align-items-center gap-2 mt8">
+                                <field name="due_reminder_attach_pdf"/>
+                                <label for="due_reminder_attach_pdf" class="o_light_label"/>
+                            </div>
+                            <div class="text-muted mt8">
+                                Reminders are sent once a day to posted, unpaid or partially paid customer invoices whose customer has an email address. Invoices payable immediately are skipped.
+                            </div>
+                            <div class="mt8">
+                                <button name="action_open_due_reminder_invoices" type="object"
+                                        string="Invoices Due Soon" icon="oi-arrow-right" class="btn-link"/>
+                            </div>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,143 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="text-center" style="max-width: 900px; margin: 0 auto;">
+            <h1 style="color: #1e293b; font-weight: 700;">Invoice Due Soon Reminder</h1>
+            <h3 style="color: #475569; font-weight: 400; margin-top: 8px;">
+                Automatically email customers before their invoices are due, and get paid on time.
+            </h3>
+            <p style="color: #64748b; margin-top: 16px;">
+                Stop checking open invoices and writing reminder emails one by one. Set how many days before
+                the due date customers should hear from you, and Odoo does the rest every day.
+                Odoo 19 &middot; Community &amp; Enterprise &middot; LGPL-3.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div style="max-width: 1100px; margin: 0 auto;">
+            <img src="banner.png" alt="Invoice Due Soon Reminder" class="img-fluid"
+                 style="border-radius: 8px; box-shadow: 0 4px 16px rgba(15,23,42,0.08);"/>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="row" style="max-width: 1100px; margin: 0 auto;">
+            <div class="col-md-4" style="padding: 12px;">
+                <h4 style="color: #1d4ed8;">Set it once</h4>
+                <p>One setting in Invoicing: the number of days before the due date (default 3).
+                   It applies to every invoice, no setup per customer or per invoice.</p>
+            </div>
+            <div class="col-md-4" style="padding: 12px;">
+                <h4 style="color: #1d4ed8;">Sent every day</h4>
+                <p>A daily scheduled action emails each posted, unpaid or partially paid customer invoice
+                   coming due. The email shows the amount still due, the due date and the payment reference,
+                   with a <em>View Invoice</em> portal button.</p>
+            </div>
+            <div class="col-md-4" style="padding: 12px;">
+                <h4 style="color: #1d4ed8;">Never spammy</h4>
+                <p>One reminder per invoice and due date. Paid invoices, customers without email and invoices
+                   payable immediately are skipped. Nothing is sent until you turn it on.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="row" style="max-width: 1100px; margin: 0 auto 24px; align-items: center;">
+            <div class="col-md-7" style="padding: 12px;">
+                <img src="screenshot_settings.png" alt="Payment Reminders settings" class="img-fluid" style="border: 1px solid #e2e8f0; border-radius: 6px;"/>
+            </div>
+            <div class="col-md-5" style="padding: 12px;">
+                <h3 style="color: #1e293b;">One block of settings</h3>
+                <ul>
+                    <li><i>Invoicing &rarr; Configuration &rarr; Settings &rarr; Payment Reminders</i>.</li>
+                    <li>Days before the due date, from 1 to 90.</li>
+                    <li>The email template to use, and whether to attach the invoice PDF.</li>
+                    <li><b>Invoices Due Soon</b> opens the invoices that will be reminded.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="row" style="max-width: 1100px; margin: 0 auto 24px; align-items: center;">
+            <div class="col-md-5" style="padding: 12px;">
+                <h3 style="color: #1e293b;">A clear, friendly email</h3>
+                <ul>
+                    <li>Invoice number, due date, amount still due and payment reference.</li>
+                    <li>Sent in the customer's language, with your company layout.</li>
+                    <li>Logged in the invoice chatter, so the whole team sees it.</li>
+                    <li>The template is fully editable.</li>
+                </ul>
+            </div>
+            <div class="col-md-7" style="padding: 12px;">
+                <img src="screenshot_invoice_chatter.png" alt="Reminder email in the invoice chatter" class="img-fluid" style="border: 1px solid #e2e8f0; border-radius: 6px;"/>
+            </div>
+        </div>
+        <div class="row" style="max-width: 1100px; margin: 0 auto 24px; align-items: center;">
+            <div class="col-md-7" style="padding: 12px;">
+                <img src="screenshot_list.png" alt="Invoices with the Due Reminder Sent filter" class="img-fluid" style="border: 1px solid #e2e8f0; border-radius: 6px;"/>
+            </div>
+            <div class="col-md-5" style="padding: 12px;">
+                <h3 style="color: #1e293b;">See what was sent</h3>
+                <ul>
+                    <li><b>Due Reminder Sent</b> filter in the invoice list.</li>
+                    <li>Optional <b>Due Reminder Sent On</b> column, also shown on the invoice.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="row" style="max-width: 1100px; margin: 0 auto; align-items: center;">
+            <div class="col-md-5" style="padding: 12px;">
+                <h3 style="color: #1e293b;">Remind now</h3>
+                <ul>
+                    <li>Select invoices and use <b>Actions &rarr; Send Due Soon Reminder</b>.</li>
+                    <li>Documents that cannot be reminded (draft, paid, no email) are skipped and counted.</li>
+                </ul>
+            </div>
+            <div class="col-md-7" style="padding: 12px;">
+                <img src="screenshot_action.png" alt="Send Due Soon Reminder action" class="img-fluid" style="border: 1px solid #e2e8f0; border-radius: 6px;"/>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container" style="background-color: #f8fafc;">
+    <div class="oe_row oe_spaced">
+        <div class="row" style="max-width: 1100px; margin: 0 auto;">
+            <div class="col-md-6" style="padding: 12px;">
+                <h3 style="color: #1e293b;">Which invoices are reminded</h3>
+                <ul>
+                    <li>Posted customer invoices (not credit notes or vendor bills).</li>
+                    <li>Not paid, or partially paid: the email shows the amount still due.</li>
+                    <li>Due between today and today + the configured days.</li>
+                    <li>The customer has an email address.</li>
+                    <li>Not payable immediately.</li>
+                    <li>Once per due date: if the due date is moved later, a new reminder is sent for the new date.</li>
+                </ul>
+            </div>
+            <div class="col-md-6" style="padding: 12px;">
+                <h3 style="color: #1e293b;">Reliable</h3>
+                <ul>
+                    <li>One failing email never blocks the others.</li>
+                    <li>Large volumes are processed in batches.</li>
+                    <li>Multi-company and multi-language: sender, layout and language follow the invoice and the customer.</li>
+                    <li>Depends on <code>account</code> and <code>mail</code> only. No new menus or models. Covered by automated tests.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="text-center" style="max-width: 900px; margin: 0 auto;">
+            <h3 style="color: #1e293b;">Getting started</h3>
+            <p>Install the module, open <i>Invoicing &rarr; Configuration &rarr; Settings &rarr; Payment Reminders</i>,
+               enable <b>Due Soon Reminders</b>, set the number of days and save.</p>
+            <p class="text-muted">Make sure your company has an email address: it is used as the sender.
+               Reminders are sent once a day; overdue follow-ups are not part of this module.</p>
+        </div>
+    </div>
+</section>
