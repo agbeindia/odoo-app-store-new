@@ -1,0 +1,356 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* web_auto_refresh
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 19.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-11-27 06:29+0000\n"
+"PO-Revision-Date: 2026-11-27 06:29+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: web_auto_refresh
+#. odoo-javascript
+#: code:addons/web_auto_refresh/static/src/change_tracker.js:0
+msgid "%(label)s: %(count)s line(s) added"
+msgstr ""
+
+#. module: web_auto_refresh
+#. odoo-javascript
+#: code:addons/web_auto_refresh/static/src/change_tracker.js:0
+msgid "%(label)s: %(count)s line(s) removed"
+msgstr ""
+
+#. module: web_auto_refresh
+#. odoo-javascript
+#: code:addons/web_auto_refresh/static/src/change_tracker.js:0
+msgid "%(names)s and %(count)s more"
+msgstr ""
+
+#. module: web_auto_refresh
+#. odoo-javascript
+#: code:addons/web_auto_refresh/static/src/change_tracker.js:0
+msgid "%(names)s and %(count)s others"
+msgstr ""
+
+#. module: web_auto_refresh
+#. odoo-javascript
+#: code:addons/web_auto_refresh/static/src/change_tracker.js:0
+msgid "%(names)s and %(last)s"
+msgstr ""
+
+#. module: web_auto_refresh
+#. odoo-javascript
+#: code:addons/web_auto_refresh/static/src/controller_patches.js:0
+msgid "%(record)s updated"
+msgstr ""
+
+#. module: web_auto_refresh
+#. odoo-javascript
+#: code:addons/web_auto_refresh/static/src/controller_patches.js:0
+msgid "%(record)s updated by %(user)s"
+msgstr ""
+
+#. module: web_auto_refresh
+#. odoo-javascript
+#: code:addons/web_auto_refresh/static/src/controller_patches.js:0
+msgid "%(user)s changed this record"
+msgstr ""
+
+#. module: web_auto_refresh
+#: model_terms:ir.ui.view,arch_db:web_auto_refresh.res_config_settings_view_form
+msgid "<span>seconds</span>"
+msgstr ""
+
+#. module: web_auto_refresh
+#: model_terms:ir.ui.view,arch_db:web_auto_refresh.res_config_settings_view_form
+msgid ""
+"After an automatic refresh, a green notification (top right) lists what "
+"changed in the open list, kanban or form, and who saved it."
+msgstr ""
+
+#. module: web_auto_refresh
+#: model:ir.model.fields.selection,name:web_auto_refresh.selection__res_config_settings__auto_refresh_model_scope__except
+msgid "All except selected models"
+msgstr ""
+
+#. module: web_auto_refresh
+#: model:ir.model.fields.selection,name:web_auto_refresh.selection__res_config_settings__auto_refresh_model_scope__all
+msgid "All models"
+msgstr ""
+
+#. module: web_auto_refresh
+#. odoo-javascript
+#: code:addons/web_auto_refresh/static/src/controller_patches.js:0
+msgid "Another user"
+msgstr ""
+
+#. module: web_auto_refresh
+#: model:ir.model.fields,field_description:web_auto_refresh.field_res_config_settings__auto_refresh_model_scope
+msgid "Apply To"
+msgstr ""
+
+#. module: web_auto_refresh
+#: model_terms:ir.ui.view,arch_db:web_auto_refresh.res_config_settings_view_form
+msgid "Auto Refresh"
+msgstr ""
+
+#. module: web_auto_refresh
+#: model:ir.model.fields,field_description:web_auto_refresh.field_res_config_settings__auto_refresh_model_ids
+msgid "Auto Refresh Models"
+msgstr ""
+
+#. module: web_auto_refresh
+#: model:ir.model.fields,field_description:web_auto_refresh.field_res_config_settings__auto_refresh_enabled
+#: model_terms:ir.ui.view,arch_db:web_auto_refresh.res_config_settings_view_form
+msgid "Auto Refresh Views"
+msgstr ""
+
+#. module: web_auto_refresh
+#: model:ir.model.fields,field_description:web_auto_refresh.field_res_config_settings__auto_refresh_notify_changes
+#: model_terms:ir.ui.view,arch_db:web_auto_refresh.res_config_settings_view_form
+msgid "Change Notifications"
+msgstr ""
+
+#. module: web_auto_refresh
+#: model:ir.model,name:web_auto_refresh.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: web_auto_refresh
+#. odoo-javascript
+#: code:addons/web_auto_refresh/static/src/controller_patches.js:0
+msgid "Data updated"
+msgstr ""
+
+#. module: web_auto_refresh
+#: model_terms:ir.ui.view,arch_db:web_auto_refresh.res_config_settings_view_form
+msgid ""
+"Default 30. Use 0 to refresh when the user comes back to the browser tab "
+"(and every 5 seconds while it is visible). Users see a change after their "
+"next page load."
+msgstr ""
+
+#. module: web_auto_refresh
+#: model:ir.model.fields,field_description:web_auto_refresh.field_ir_http__display_name
+#: model:ir.model.fields,field_description:web_auto_refresh.field_res_config_settings__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: web_auto_refresh
+#: model:ir.model.fields,field_description:web_auto_refresh.field_res_config_settings__auto_refresh_conflict_alert
+#: model_terms:ir.ui.view,arch_db:web_auto_refresh.res_config_settings_view_form
+msgid "Edit Conflict Alert"
+msgstr ""
+
+#. module: web_auto_refresh
+#: model_terms:ir.ui.view,arch_db:web_auto_refresh.res_config_settings_view_form
+msgid "Every"
+msgstr ""
+
+#. module: web_auto_refresh
+#: model:ir.model,name:web_auto_refresh.model_ir_http
+msgid "HTTP Routing"
+msgstr ""
+
+#. module: web_auto_refresh
+#: model:ir.model.fields,help:web_auto_refresh.field_res_config_settings__auto_refresh_interval
+msgid ""
+"How often open views reload their data. 0 = refresh when the user comes back"
+" to the browser tab, and every 5 seconds while the tab is visible."
+msgstr ""
+
+#. module: web_auto_refresh
+#: model:ir.model.fields,field_description:web_auto_refresh.field_ir_http__id
+#: model:ir.model.fields,field_description:web_auto_refresh.field_res_config_settings__id
+msgid "ID"
+msgstr ""
+
+#. module: web_auto_refresh
+#. odoo-javascript
+#: code:addons/web_auto_refresh/static/src/controller_patches.js:0
+msgid "Keep mine and save"
+msgstr ""
+
+#. module: web_auto_refresh
+#. odoo-javascript
+#: code:addons/web_auto_refresh/static/src/controller_patches.js:0
+msgid "New in this view: %(records)s"
+msgstr ""
+
+#. module: web_auto_refresh
+#. odoo-javascript
+#: code:addons/web_auto_refresh/static/src/change_tracker.js:0
+msgid "New line"
+msgstr ""
+
+#. module: web_auto_refresh
+#. odoo-javascript
+#: code:addons/web_auto_refresh/static/src/change_tracker.js:0
+msgid "No"
+msgstr ""
+
+#. module: web_auto_refresh
+#. odoo-javascript
+#: code:addons/web_auto_refresh/static/src/controller_patches.js:0
+msgid "No longer in this view: %(records)s"
+msgstr ""
+
+#. module: web_auto_refresh
+#: model_terms:ir.ui.view,arch_db:web_auto_refresh.res_config_settings_view_form
+msgid "Only views of these models are refreshed."
+msgstr ""
+
+#. module: web_auto_refresh
+#: model_terms:ir.ui.view,arch_db:web_auto_refresh.res_config_settings_view_form
+msgid ""
+"Open Form, List, Kanban, Calendar, Graph and Pivot views reload their data "
+"automatically. Filters, grouping and the current page are kept; screens with"
+" unsaved changes are never refreshed."
+msgstr ""
+
+#. module: web_auto_refresh
+#: model:ir.model.fields,field_description:web_auto_refresh.field_res_config_settings__auto_refresh_interval
+msgid "Refresh Interval (seconds)"
+msgstr ""
+
+#. module: web_auto_refresh
+#. odoo-javascript
+#: code:addons/web_auto_refresh/static/src/controller_patches.js:0
+msgid "Save mine anyway"
+msgstr ""
+
+#. module: web_auto_refresh
+#. odoo-javascript
+#: code:addons/web_auto_refresh/static/src/controller_patches.js:0
+msgid "Save your version anyway?"
+msgstr ""
+
+#. module: web_auto_refresh
+#. odoo-python
+#: code:addons/web_auto_refresh/models/res_config_settings.py:0
+msgid ""
+"Select at least one model to refresh, or apply Auto Refresh to all models."
+msgstr ""
+
+#. module: web_auto_refresh
+#: model_terms:ir.ui.view,arch_db:web_auto_refresh.res_config_settings_view_form
+msgid "Select models..."
+msgstr ""
+
+#. module: web_auto_refresh
+#: model:ir.model.fields.selection,name:web_auto_refresh.selection__res_config_settings__auto_refresh_model_scope__selected
+msgid "Selected models only"
+msgstr ""
+
+#. module: web_auto_refresh
+#: model:ir.model.fields,help:web_auto_refresh.field_res_config_settings__auto_refresh_notify_changes
+msgid ""
+"Show a green notification (top right) listing what changed after an "
+"automatic refresh of a list, kanban or form view."
+msgstr ""
+
+#. module: web_auto_refresh
+#. odoo-javascript
+#: code:addons/web_auto_refresh/static/src/controller_patches.js:0
+msgid "Show latest"
+msgstr ""
+
+#. module: web_auto_refresh
+#. odoo-python
+#: code:addons/web_auto_refresh/models/res_config_settings.py:0
+msgid "The refresh interval must be 0 or at least %(min)s seconds."
+msgstr ""
+
+#. module: web_auto_refresh
+#. odoo-javascript
+#: code:addons/web_auto_refresh/static/src/controller_patches.js:0
+msgid "Their changes: %(changes)s"
+msgstr ""
+
+#. module: web_auto_refresh
+#. odoo-javascript
+#: code:addons/web_auto_refresh/static/src/controller_patches.js:0
+msgid "This record was deleted, or you can no longer access it"
+msgstr ""
+
+#. module: web_auto_refresh
+#. odoo-javascript
+#: code:addons/web_auto_refresh/static/src/controller_patches.js:0
+msgid "Updated by %(user)s"
+msgstr ""
+
+#. module: web_auto_refresh
+#. odoo-javascript
+#: code:addons/web_auto_refresh/static/src/controller_patches.js:0
+msgid "Updated: %(records)s"
+msgstr ""
+
+#. module: web_auto_refresh
+#: model_terms:ir.ui.view,arch_db:web_auto_refresh.res_config_settings_view_form
+msgid "Views of these models are never refreshed (for example heavy reports)."
+msgstr ""
+
+#. module: web_auto_refresh
+#: model:ir.model.fields,help:web_auto_refresh.field_res_config_settings__auto_refresh_conflict_alert
+msgid ""
+"Warn a user editing a form when someone else saves the same record, and ask "
+"before overwriting it."
+msgstr ""
+
+#. module: web_auto_refresh
+#: model_terms:ir.ui.view,arch_db:web_auto_refresh.res_config_settings_view_form
+msgid ""
+"When someone saves a record that another user is editing, the editor sees a "
+"warning with the changed fields and can show the latest version or keep and "
+"save their own. Saving asks first if the record changed meanwhile."
+msgstr ""
+
+#. module: web_auto_refresh
+#: model:ir.model.fields,help:web_auto_refresh.field_res_config_settings__auto_refresh_model_scope
+msgid "Which models are refreshed automatically."
+msgstr ""
+
+#. module: web_auto_refresh
+#. odoo-javascript
+#: code:addons/web_auto_refresh/static/src/change_tracker.js:0
+msgid "Yes"
+msgstr ""
+
+#. module: web_auto_refresh
+#. odoo-javascript
+#: code:addons/web_auto_refresh/static/src/controller_patches.js:0
+msgid ""
+"You changed the same field(s): %(fields)s. Saving will replace their value."
+msgstr ""
+
+#. module: web_auto_refresh
+#. odoo-javascript
+#: code:addons/web_auto_refresh/static/src/controller_patches.js:0
+msgid "Your unsaved changes are safe."
+msgstr ""
+
+#. module: web_auto_refresh
+#. odoo-javascript
+#: code:addons/web_auto_refresh/static/src/controller_patches.js:0
+msgid ""
+"Your unsaved changes are still on the screen, but they cannot be saved."
+msgstr ""
+
+#. module: web_auto_refresh
+#. odoo-javascript
+#: code:addons/web_auto_refresh/static/src/controller_patches.js:0
+msgid "and %(count)s more"
+msgstr ""
+
+#. module: web_auto_refresh
+#. odoo-javascript
+#: code:addons/web_auto_refresh/static/src/change_tracker.js:0
+msgid "you"
+msgstr ""

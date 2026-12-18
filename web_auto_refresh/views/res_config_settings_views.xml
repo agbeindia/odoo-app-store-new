@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.web.auto.refresh</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='integration']" position="before">
+                <block title="Auto Refresh" name="web_auto_refresh_setting_container">
+                    <setting id="web_auto_refresh_setting"
+                             string="Auto Refresh Views"
+                             help="Open Form, List, Kanban, Calendar, Graph and Pivot views reload their data automatically. Filters, grouping and the current page are kept; screens with unsaved changes are never refreshed.">
+                        <field name="auto_refresh_enabled"/>
+                        <div class="content-group mt16" invisible="not auto_refresh_enabled">
+                            <div class="d-flex align-items-baseline gap-2">
+                                <label for="auto_refresh_interval" string="Every" class="o_light_label"/>
+                                <field name="auto_refresh_interval" class="oe_inline" style="width: 4rem;"/>
+                                <span>seconds</span>
+                            </div>
+                            <div class="text-muted mt8">
+                                Default 30. Use 0 to refresh when the user comes back to the browser tab (and every 5 seconds while it is visible). Users see a change after their next page load.
+                            </div>
+                            <div class="mt16">
+                                <label for="auto_refresh_model_scope" class="o_form_label d-block"/>
+                                <field name="auto_refresh_model_scope" widget="radio" class="o_light_label"/>
+                            </div>
+                            <div class="mt8" invisible="auto_refresh_model_scope == 'all'">
+                                <field name="auto_refresh_model_ids" widget="many2many_tags" class="w-100"
+                                       options="{'no_create': True}"
+                                       placeholder="Select models..."
+                                       required="auto_refresh_enabled and auto_refresh_model_scope == 'selected'"/>
+                                <div class="text-muted" invisible="auto_refresh_model_scope != 'selected'">
+                                    Only views of these models are refreshed.
+                                </div>
+                                <div class="text-muted" invisible="auto_refresh_model_scope != 'except'">
+                                    Views of these models are never refreshed (for example heavy reports).
+                                </div>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="web_auto_refresh_notify_setting"
+                             string="Change Notifications"
+                             invisible="not auto_refresh_enabled"
+                             help="After an automatic refresh, a green notification (top right) lists what changed in the open list, kanban or form, and who saved it.">
+                        <field name="auto_refresh_notify_changes"/>
+                    </setting>
+                    <setting id="web_auto_refresh_conflict_setting"
+                             string="Edit Conflict Alert"
+                             invisible="not auto_refresh_enabled"
+                             help="When someone saves a record that another user is editing, the editor sees a warning with the changed fields and can show the latest version or keep and save their own. Saving asks first if the record changed meanwhile.">
+                        <field name="auto_refresh_conflict_alert"/>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

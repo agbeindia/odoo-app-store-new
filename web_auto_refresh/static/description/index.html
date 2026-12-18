@@ -1,0 +1,197 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="text-center" style="max-width: 900px; margin: 0 auto;">
+            <h1 style="color: #1e293b; font-weight: 700;">Auto Refresh Views</h1>
+            <h3 style="color: #475569; font-weight: 400; margin-top: 8px;">
+                Open screens show the latest data without pressing F5. Users see what changed and who changed it,
+                and nobody overwrites a colleague's work without knowing.
+            </h3>
+            <p style="color: #64748b; margin-top: 16px;">
+                Form, List, Kanban, Calendar, Graph and Pivot views reload their data at a set interval. Only the data is
+                reloaded, not the page: filters, grouping, sorting and the current page stay as they were.
+                Odoo 19 &middot; Free &middot; LGPL-3.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div style="max-width: 1100px; margin: 0 auto;">
+            <img src="banner.png" alt="Auto Refresh Views" class="img-fluid"
+                 style="border-radius: 8px; box-shadow: 0 4px 16px rgba(15,23,42,0.08);"/>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="row" style="max-width: 1100px; margin: 0 auto;">
+            <div class="col-md-3" style="padding: 12px;">
+                <h4 style="color: #1d4ed8;">Always up to date</h4>
+                <p>A sales pipeline on a wall screen, a warehouse list, a helpdesk queue: new and changed records appear on
+                   their own, within one interval. Nobody has to press F5.</p>
+            </div>
+            <div class="col-md-3" style="padding: 12px;">
+                <h4 style="color: #1d4ed8;">See what changed</h4>
+                <p>After a refresh, a green notification lists the changes and who saved them:
+                   <i>"Unit Price 4,500.00 &rarr; 4,950.00, by Rohit"</i>.</p>
+            </div>
+            <div class="col-md-3" style="padding: 12px;">
+                <h4 style="color: #1d4ed8;">No lost changes</h4>
+                <p>If someone saves a record you are editing, you are warned at once, and asked before you save over
+                   their change.</p>
+            </div>
+            <div class="col-md-3" style="padding: 12px;">
+                <h4 style="color: #1d4ed8;">Never in the way</h4>
+                <p>No refresh while the user is working: unsaved changes, a line being edited, selected records,
+                   an open dialog or the cursor in a field all pause it.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="row" style="max-width: 1100px; margin: 0 auto 24px; align-items: center;">
+            <div class="col-md-7" style="padding: 12px;">
+                <img src="screenshot_notification.png" alt="Green notification after a refresh: Unit Price changed by Rohit Sharma" class="img-fluid" style="border: 1px solid #e2e8f0; border-radius: 6px;"/>
+            </div>
+            <div class="col-md-5" style="padding: 12px;">
+                <h3 style="color: #1e293b;">What changed, and who changed it</h3>
+                <ul>
+                    <li>A colleague changes a quotation line. Your open form shows the new price at the next refresh.</li>
+                    <li>A green notification (top right) says <b>who saved</b> and <b>what changed</b>, down to the order line:
+                        old value &rarr; new value.</li>
+                    <li>Shown only when something really changed. It closes by itself after a few seconds.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="row" style="max-width: 1100px; margin: 0 auto; align-items: center;">
+            <div class="col-md-5" style="padding: 12px;">
+                <h3 style="color: #1e293b;">Lists and kanban too</h3>
+                <ul>
+                    <li><i>"Updated by Rohit Sharma &middot; Updated: S00024"</i>.</li>
+                    <li>Also <i>"New in this view"</i> and <i>"No longer in this view"</i> (for example a quotation that was confirmed).</li>
+                    <li>One notification per refresh, however many records changed.</li>
+                </ul>
+            </div>
+            <div class="col-md-7" style="padding: 12px;">
+                <img src="screenshot_list_notification.png" alt="Green notification on the quotations list" class="img-fluid" style="border: 1px solid #e2e8f0; border-radius: 6px;"/>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container" style="background-color: #fffbeb;">
+    <div class="oe_row oe_spaced">
+        <div class="row" style="max-width: 1100px; margin: 0 auto; align-items: center;">
+            <div class="col-md-7" style="padding: 12px;">
+                <img src="screenshot_conflict.png" alt="Edit conflict alert: Rohit Sharma changed this record" class="img-fluid" style="border: 1px solid #e2e8f0; border-radius: 6px;"/>
+            </div>
+            <div class="col-md-5" style="padding: 12px;">
+                <h3 style="color: #1e293b;">Two people, one record</h3>
+                <p>Standard Odoo saves the last version without a word: the colleague's change is silently lost.
+                   With this app, a form with unsaved changes is never reloaded, but checked:</p>
+                <ul>
+                    <li>A yellow warning says who saved the record meanwhile and what they changed.</li>
+                    <li>If you changed the same field, you are told that saving will replace their value.</li>
+                    <li><b>Show latest</b> loads their version; <b>Keep mine and save</b> saves yours. Changes to other fields are kept either way.</li>
+                    <li>Saving checks once more, so a change made a second ago is not overwritten without asking.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div style="max-width: 1100px; margin: 0 auto;">
+            <h2 class="text-center" style="color: #1e293b;">Your view stays as you left it</h2>
+            <p class="text-center text-muted">The CRM pipeline is open. A colleague creates a new opportunity. At the next
+               refresh it appears in the column, without any click.</p>
+            <div class="row" style="margin-top: 16px;">
+                <div class="col-md-6" style="padding: 12px;">
+                    <p style="font-weight: 600; color: #475569;">Before</p>
+                    <img src="screenshot_kanban_before.png" alt="Pipeline before the refresh" class="img-fluid" style="border: 1px solid #e2e8f0; border-radius: 6px;"/>
+                </div>
+                <div class="col-md-6" style="padding: 12px;">
+                    <p style="font-weight: 600; color: #475569;">After the next refresh</p>
+                    <img src="screenshot_kanban_after.png" alt="Pipeline after the refresh, with the new opportunity" class="img-fluid" style="border: 1px solid #e2e8f0; border-radius: 6px;"/>
+                </div>
+            </div>
+            <div class="row" style="margin-top: 16px; align-items: center;">
+                <div class="col-md-7" style="padding: 12px;">
+                    <img src="screenshot_list.png" alt="Grouped list view after a refresh" class="img-fluid" style="border: 1px solid #e2e8f0; border-radius: 6px;"/>
+                </div>
+                <div class="col-md-5" style="padding: 12px;">
+                    <ul>
+                        <li>Groups stay open, counts and totals are updated.</li>
+                        <li>New records appear in the right group.</li>
+                        <li>Filters, sorting and the pager page are kept.</li>
+                        <li>Calendar date and scale, graph type and pivot layout are kept.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="row" style="max-width: 1100px; margin: 0 auto; align-items: center;">
+            <div class="col-md-5" style="padding: 12px;">
+                <h3 style="color: #1e293b;">Simple settings</h3>
+                <ul>
+                    <li><i>Settings &rarr; General Settings &rarr; Auto Refresh</i>, for all internal users.</li>
+                    <li>Interval in seconds (default 30, minimum 5). <b>0</b> refreshes as soon as the user comes back to the tab, then every 5 seconds.</li>
+                    <li><b>Apply To</b>: all models, selected models only, or all except selected models (keep heavy reports out).</li>
+                    <li><b>Change Notifications</b> and <b>Edit Conflict Alert</b> can each be turned off.</li>
+                </ul>
+            </div>
+            <div class="col-md-7" style="padding: 12px;">
+                <img src="screenshot_settings.png" alt="Auto Refresh settings" class="img-fluid" style="border: 1px solid #e2e8f0; border-radius: 6px;"/>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container" style="background-color: #f8fafc;">
+    <div class="oe_row oe_spaced">
+        <div class="row" style="max-width: 1100px; margin: 0 auto;">
+            <div class="col-md-6" style="padding: 12px;">
+                <h3 style="color: #1e293b;">When it pauses</h3>
+                <ul>
+                    <li>A form has unsaved changes (it is checked for conflicts instead), or is a new record.</li>
+                    <li>A list line is being edited, or kanban quick-create is open.</li>
+                    <li>Records are selected.</li>
+                    <li>A dialog, dropdown, popover or drag and drop is active.</li>
+                    <li>The cursor is in a field (typing in the search bar is fine).</li>
+                    <li>The browser tab is hidden. When the user comes back after more than one interval, the view refreshes at once.</li>
+                </ul>
+            </div>
+            <div class="col-md-6" style="padding: 12px;">
+                <h3 style="color: #1e293b;">Light and safe</h3>
+                <ul>
+                    <li>Only the open view reloads its data, once per interval. No full page reload.</li>
+                    <li>Hidden tabs and excluded models send no requests.</li>
+                    <li>The conflict check reads only the record's last-modified date and user.</li>
+                    <li>Depends only on <b>web</b> and <b>base_setup</b>; works with every app.</li>
+                    <li>No change to Odoo core files. Covered by Python, JavaScript and real-browser tests.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="text-center" style="max-width: 900px; margin: 0 auto;">
+            <h3 style="color: #1e293b;">Getting started</h3>
+            <p>Install the module: auto refresh, change notifications and the conflict alert are on at once, every 30 seconds.
+               To change them, open <i>Settings &rarr; General Settings &rarr; Auto Refresh</i>.</p>
+            <p class="text-muted">Changes appear within one interval: this is periodic refresh, not real-time push.
+               "Updated by" names the last user who saved the record. Users get a changed setting after their next page load.</p>
+        </div>
+    </div>
+</section>
