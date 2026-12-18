@@ -37,14 +37,14 @@ Open screens show the latest data without pressing F5.
     ],
     'assets': {
         'web.assets_backend': [
-            'web_auto_refresh/static/src/*.js',
+            'agbe_web_auto_refresh/static/src/*.js',
         ],
         # Graph and Pivot are lazy-loaded in Odoo 19: patch them there.
         'web.assets_backend_lazy': [
-            'web_auto_refresh/static/src/lazy/*.js',
+            'agbe_web_auto_refresh/static/src/lazy/*.js',
         ],
         'web.assets_unit_tests': [
-            'web_auto_refresh/static/tests/**/*',
+            'agbe_web_auto_refresh/static/tests/**/*',
         ],
     },
     'images': ['static/description/banner.png'],

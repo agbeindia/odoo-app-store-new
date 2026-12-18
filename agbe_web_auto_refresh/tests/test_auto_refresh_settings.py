@@ -2,7 +2,7 @@
 from odoo.exceptions import ValidationError
 from odoo.tests import HttpCase, TransactionCase, tagged
 
-from odoo.addons.web_auto_refresh.models.res_config_settings import (
+from odoo.addons.agbe_web_auto_refresh.models.res_config_settings import (
     PARAM_ENABLED,
     PARAM_INTERVAL,
     PARAM_MODEL_SCOPE,
@@ -144,13 +144,13 @@ class TestAutoRefreshSettings(TransactionCase):
         self.assertEqual(settings.auto_refresh_model_ids, self._models('res.partner'))
 
     def test_uninstall_hook_removes_parameters(self):
-        from odoo.addons.web_auto_refresh import _uninstall_hook
+        from odoo.addons.agbe_web_auto_refresh import _uninstall_hook
         self.icp.set_param(PARAM_INTERVAL, '45')
         self.icp.set_param(PARAM_MODELS, 'res.partner')
-        self.icp.set_param('web_auto_refresh_other', 'keep')  # not ours: kept
+        self.icp.set_param('agbe_web_auto_refresh_other', 'keep')  # not ours: kept
         _uninstall_hook(self.env)
-        self.assertFalse(self.icp.search([('key', '=like', 'web_auto_refresh.%')]))
-        self.assertEqual(self.icp.get_param('web_auto_refresh_other'), 'keep')
+        self.assertFalse(self.icp.search([('key', '=like', 'agbe_web_auto_refresh.%')]))
+        self.assertEqual(self.icp.get_param('agbe_web_auto_refresh_other'), 'keep')
 
     def test_not_sent_to_portal_users(self):
         portal = self.env['res.users'].create({

@@ -8,7 +8,7 @@ error at load time fails them.
 """
 import odoo.tests
 
-from odoo.addons.web_auto_refresh.models.res_config_settings import (
+from odoo.addons.agbe_web_auto_refresh.models.res_config_settings import (
     PARAM_ENABLED,
     PARAM_INTERVAL,
 )
@@ -22,7 +22,7 @@ WAIT_JS = """
             }
             await sleep(200);
         }
-        console.error('web_auto_refresh UI test: timeout waiting for ' + label);
+        console.error('agbe_web_auto_refresh UI test: timeout waiting for ' + label);
         throw new Error(label);
     }
     async function webClientEnv() {

@@ -92,14 +92,14 @@ export const autoRefreshService = {
                 // Stop refreshing this view rather than failing every interval
                 // (e.g. the record was deleted or access was revoked).
                 targets.delete(target);
-                console.warn("web_auto_refresh: refresh failed, disabled for this view", error);
+                console.warn("agbe_web_auto_refresh: refresh failed, disabled for this view", error);
                 return;
             }
             if (!refreshed && target.whileBusy && status(component) === "mounted") {
                 try {
                     await target.whileBusy();
                 } catch (error) {
-                    console.warn("web_auto_refresh: check failed", error);
+                    console.warn("agbe_web_auto_refresh: check failed", error);
                 }
             }
         }

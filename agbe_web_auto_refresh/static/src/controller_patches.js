@@ -26,7 +26,7 @@ import {
 } from "./change_tracker";
 
 /** Event sent on the model bus each time a root record gets fresh server data. */
-const ROOT_LOADED = "WEB_AUTO_REFRESH:ROOT_LOADED";
+const ROOT_LOADED = "AGBE_WEB_AUTO_REFRESH:ROOT_LOADED";
 /** How many changes the green notification lists before "and N more". */
 const MAX_LINES = 5;
 /** The green notification stays a little longer than the Odoo default (4 s). */
@@ -369,7 +369,7 @@ patch(FormController.prototype, {
             type: "warning",
             sticky: true,
             buttons,
-            className: "o_web_auto_refresh_conflict",
+            className: "o_agbe_web_auto_refresh_conflict",
         });
         this._arConflict = { key, close };
     },

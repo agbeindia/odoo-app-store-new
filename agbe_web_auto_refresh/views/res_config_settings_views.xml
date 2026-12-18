@@ -6,8 +6,8 @@
         <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
         <field name="arch" type="xml">
             <xpath expr="//block[@name='integration']" position="before">
-                <block title="Auto Refresh" name="web_auto_refresh_setting_container">
-                    <setting id="web_auto_refresh_setting"
+                <block title="Auto Refresh" name="agbe_web_auto_refresh_setting_container">
+                    <setting id="agbe_web_auto_refresh_setting"
                              string="Auto Refresh Views"
                              help="Open Form, List, Kanban, Calendar, Graph and Pivot views reload their data automatically. Filters, grouping and the current page are kept; screens with unsaved changes are never refreshed.">
                         <field name="auto_refresh_enabled"/>
@@ -38,13 +38,13 @@
                             </div>
                         </div>
                     </setting>
-                    <setting id="web_auto_refresh_notify_setting"
+                    <setting id="agbe_web_auto_refresh_notify_setting"
                              string="Change Notifications"
                              invisible="not auto_refresh_enabled"
                              help="After an automatic refresh, a green notification (top right) lists what changed in the open list, kanban or form, and who saved it.">
                         <field name="auto_refresh_notify_changes"/>
                     </setting>
-                    <setting id="web_auto_refresh_conflict_setting"
+                    <setting id="agbe_web_auto_refresh_conflict_setting"
                              string="Edit Conflict Alert"
                              invisible="not auto_refresh_enabled"
                              help="When someone saves a record that another user is editing, the editor sees a warning with the changed fields and can show the latest version or keep and save their own. Saving asks first if the record changed meanwhile.">

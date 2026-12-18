@@ -3,12 +3,12 @@
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
 
-PARAM_ENABLED = 'web_auto_refresh.enabled'
-PARAM_INTERVAL = 'web_auto_refresh.interval'
-PARAM_MODEL_SCOPE = 'web_auto_refresh.model_scope'
-PARAM_MODELS = 'web_auto_refresh.models'
-PARAM_NOTIFY = 'web_auto_refresh.notify_changes'
-PARAM_CONFLICT = 'web_auto_refresh.conflict_alert'
+PARAM_ENABLED = 'agbe_web_auto_refresh.enabled'
+PARAM_INTERVAL = 'agbe_web_auto_refresh.interval'
+PARAM_MODEL_SCOPE = 'agbe_web_auto_refresh.model_scope'
+PARAM_MODELS = 'agbe_web_auto_refresh.models'
+PARAM_NOTIFY = 'agbe_web_auto_refresh.notify_changes'
+PARAM_CONFLICT = 'agbe_web_auto_refresh.conflict_alert'
 DEFAULT_INTERVAL = 30
 MIN_INTERVAL = 5
 
@@ -79,7 +79,7 @@ class ResConfigSettings(models.TransientModel):
     # database copy or a module reinstall.
     auto_refresh_model_ids = fields.Many2many(
         'ir.model',
-        relation='web_auto_refresh_settings_model_rel',
+        relation='agbe_web_auto_refresh_settings_model_rel',
         column1='settings_id',
         column2='model_id',
         string="Auto Refresh Models",

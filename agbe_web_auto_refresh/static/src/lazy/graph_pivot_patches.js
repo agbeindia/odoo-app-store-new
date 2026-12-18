@@ -4,7 +4,7 @@
 import { patch } from "@web/core/utils/patch";
 import { GraphController } from "@web/views/graph/graph_controller";
 import { PivotController } from "@web/views/pivot/pivot_controller";
-import { useAutoRefresh } from "@web_auto_refresh/auto_refresh_service";
+import { useAutoRefresh } from "@agbe_web_auto_refresh/auto_refresh_service";
 
 /**
  * Graph: re-run the current search. The model rebuilds from the search params

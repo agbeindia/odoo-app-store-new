@@ -14,13 +14,13 @@ Settings > General Settings > **Auto Refresh**
 | Change Notifications | On | Green notification after a refresh that brought changes (list, kanban, form): what changed and who saved it |
 | Edit Conflict Alert | On | Warn a user editing a form when someone else saves it ("Show latest" / "Keep mine and save"); ask again before saving |
 
-Stored in system parameters `web_auto_refresh.enabled`, `web_auto_refresh.interval`,
-`web_auto_refresh.model_scope` (`all`/`selected`/`except`) and `web_auto_refresh.models`
-(comma-separated technical names), `web_auto_refresh.notify_changes`,
-`web_auto_refresh.conflict_alert`. A view counts by its model: a report such as
+Stored in system parameters `agbe_web_auto_refresh.enabled`, `agbe_web_auto_refresh.interval`,
+`agbe_web_auto_refresh.model_scope` (`all`/`selected`/`except`) and `agbe_web_auto_refresh.models`
+(comma-separated technical names), `agbe_web_auto_refresh.notify_changes`,
+`agbe_web_auto_refresh.conflict_alert`. A view counts by its model: a report such as
 Sales > Reporting > Sales is `sale.report`, not `sale.order`.
 Users get a changed setting on their next page load. Uninstalling removes all
-`web_auto_refresh.*` system parameters (uninstall hook).
+`agbe_web_auto_refresh.*` system parameters (uninstall hook).
 
 ## Behaviour
 - **Soft refresh** of the current view only: filters, group by, sort, open groups,
@@ -42,6 +42,6 @@ Users get a changed setting on their next page load. Uninstalling removes all
 
 ## Tests
 ```
-./venv/bin/python odoo-bin -c odoo.conf --addons-path=addons,odoo_apps/web_auto_refresh-19.0.1.0.0 \
-    -d <db> -i web_auto_refresh --test-tags /web_auto_refresh --stop-after-init
+./venv/bin/python odoo-bin -c odoo.conf --addons-path=addons,odoo_apps/agbe_web_auto_refresh-19.0.1.0.0 \
+    -d <db> -i agbe_web_auto_refresh --test-tags /agbe_web_auto_refresh --stop-after-init
 ```
