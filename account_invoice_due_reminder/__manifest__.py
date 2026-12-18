@@ -30,6 +30,7 @@ while the invoice is still current.
 """,
     'author': 'AGBE India',
     'maintainer': 'AGBE India',
+    'website': 'https://www.agbeindia.com',
     'license': 'LGPL-3',
     'depends': ['account', 'mail'],
     'data': [

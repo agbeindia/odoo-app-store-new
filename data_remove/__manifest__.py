@@ -14,6 +14,7 @@ Always take a backup first. Do not use on a production database.
 """,
     'author': 'AGBE India Technologies Pvt Ltd',
     'maintainer': 'AGBE India Technologies Pvt Ltd',
+    'website': 'https://www.agbeindia.com',
     'license': 'LGPL-3',
     'depends': ['web', 'mail'],
     'data': [
