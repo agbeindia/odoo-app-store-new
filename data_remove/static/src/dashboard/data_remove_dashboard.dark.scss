@@ -1,0 +1,10 @@
+// Dark steps of the palette (same hues, chosen for the dark surface) and
+// deeper shadows: only in Odoo's dark bundle (web.assets_web_dark).
+.o_data_remove {
+    --dr-blue: #3987e5;
+    --dr-orange: #d95926;
+    --dr-aqua: #199e70;
+    --dr-violet: #9085e9;
+    --dr-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --dr-shadow-hover: 0 12px 28px -8px rgba(0, 0, 0, 0.55);
+}

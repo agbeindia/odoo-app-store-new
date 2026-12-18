@@ -1,0 +1,181 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="text-center" style="max-width: 900px; margin: 0 auto;">
+            <h1 style="color: #1e293b; font-weight: 700;">Data Remove</h1>
+            <h3 style="color: #475569; font-weight: 400; margin-top: 8px;">
+                Clean test and training databases in a few clicks: delete everything, or only what you choose.
+            </h3>
+            <p style="color: #64748b; margin-top: 16px;">
+                Sales, purchase, inventory, accounting, manufacturing, projects, products, messages and more:
+                see how many records each area holds, filter what to delete, and keep a full history of every cleanup.
+                Odoo 19 &middot; Community &amp; Enterprise.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div style="max-width: 1100px; margin: 0 auto;">
+            <img src="banner.png" alt="Data Remove" class="img-fluid"
+                 style="border-radius: 8px; box-shadow: 0 4px 16px rgba(15,23,42,0.08);"/>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div style="max-width: 1100px; margin: 0 auto;">
+            <div class="alert alert-danger" role="alert" style="margin: 0;">
+                <h4 style="margin-top: 0;">Destructive tool: read before installing</h4>
+                <ul style="margin-bottom: 0;">
+                    <li>Data is deleted directly from the database tables using SQL queries.</li>
+                    <li>Deleted data is permanently lost. There is no undo.</li>
+                    <li>Take a full database backup before using this module.</li>
+                    <li>Intended only for test and training databases.</li>
+                    <li>Do not use it on a production database containing real accounting or transactional data.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="row" style="max-width: 1100px; margin: 0 auto;">
+            <div class="col-md-4" style="padding: 12px;">
+                <h4 style="color: #be123c;">See</h4>
+                <p>One dashboard with a card per area and the number of records in each table. Open any table's
+                   records in one click before deleting anything.</p>
+            </div>
+            <div class="col-md-4" style="padding: 12px;">
+                <h4 style="color: #be123c;">Choose</h4>
+                <p>Delete a whole area, or only the documents of a date range, companies and statuses.
+                   A live preview shows how many records will go. Records still in use are kept and reported.</p>
+            </div>
+            <div class="col-md-4" style="padding: 12px;">
+                <h4 style="color: #be123c;">Repeat</h4>
+                <p>Save a cleanup as a preset, run it again in one click or on a schedule, for example to reset
+                   a training database every week. Every run is recorded.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="row" style="max-width: 1100px; margin: 0 auto 24px; align-items: center;">
+            <div class="col-md-7" style="padding: 12px;">
+                <img src="screenshot_dashboard.png" alt="Data Remove dashboard" class="img-fluid" style="border: 1px solid #e2e8f0; border-radius: 6px;"/>
+            </div>
+            <div class="col-md-5" style="padding: 12px;">
+                <h3 style="color: #1e293b;">Dashboard</h3>
+                <ul>
+                    <li>Totals of transactional data, master data and messages.</li>
+                    <li>Saved presets with their schedule and last result.</li>
+                    <li><b>Delete All Transactional Data</b> for a complete reset.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="row" style="max-width: 1100px; margin: 0 auto 24px; align-items: center;">
+            <div class="col-md-5" style="padding: 12px;">
+                <h3 style="color: #1e293b;">One card per area</h3>
+                <ul>
+                    <li>Record count of every table, with a link to its records.</li>
+                    <li>Areas that are already empty are marked <b>Clean</b>.</li>
+                    <li>Apps that are not installed are simply not shown.</li>
+                </ul>
+            </div>
+            <div class="col-md-7" style="padding: 12px;">
+                <img src="screenshot_cards.png" alt="Cleanup cards" class="img-fluid" style="border: 1px solid #e2e8f0; border-radius: 6px;"/>
+            </div>
+        </div>
+        <div class="row" style="max-width: 1100px; margin: 0 auto 24px; align-items: center;">
+            <div class="col-md-7" style="padding: 12px;">
+                <img src="screenshot_filter.png" alt="Filter dialog with live preview" class="img-fluid" style="border: 1px solid #e2e8f0; border-radius: 6px;"/>
+            </div>
+            <div class="col-md-5" style="padding: 12px;">
+                <h3 style="color: #1e293b;">Delete only what you choose</h3>
+                <ul>
+                    <li>Date range, companies, statuses and the filters of the list view.</li>
+                    <li>Live count of the records that will be deleted.</li>
+                    <li>Uncheck the tables to keep.</li>
+                    <li>Save the choice as a preset.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="row" style="max-width: 1100px; margin: 0 auto 24px; align-items: center;">
+            <div class="col-md-5" style="padding: 12px;">
+                <h3 style="color: #1e293b;">Confirm every delete</h3>
+                <ul>
+                    <li>Every delete asks for confirmation and shows what will go.</li>
+                    <li>Tables that cannot exist without another one are deleted with it.</li>
+                    <li>Document numbering restarts when a whole area is emptied.</li>
+                </ul>
+            </div>
+            <div class="col-md-7" style="padding: 12px;">
+                <img src="screenshot_delete_all.png" alt="Delete confirmation" class="img-fluid" style="border: 1px solid #e2e8f0; border-radius: 6px;"/>
+            </div>
+        </div>
+        <div class="row" style="max-width: 1100px; margin: 0 auto 24px; align-items: center;">
+            <div class="col-md-7" style="padding: 12px;">
+                <img src="screenshot_list_wizard.png" alt="Delete permanently from a list view" class="img-fluid" style="border: 1px solid #e2e8f0; border-radius: 6px;"/>
+            </div>
+            <div class="col-md-5" style="padding: 12px;">
+                <h3 style="color: #1e293b;">From any list view</h3>
+                <ul>
+                    <li>Select records and use <b>Actions &rarr; Delete permanently</b>.</li>
+                    <li>Lines, moves and payments go with them.</li>
+                    <li>Choose whether linked deliveries, receipts, invoices and bills are deleted too.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="row" style="max-width: 1100px; margin: 0 auto; align-items: center;">
+            <div class="col-md-5" style="padding: 12px;">
+                <h3 style="color: #1e293b;">Complete history</h3>
+                <ul>
+                    <li>Who ran which cleanup, when, from where, and how many records were deleted.</li>
+                    <li>Details per table, including the messages, followers and activities cleaned up with them.</li>
+                </ul>
+            </div>
+            <div class="col-md-7" style="padding: 12px;">
+                <img src="screenshot_history.png" alt="Cleanup history" class="img-fluid" style="border: 1px solid #e2e8f0; border-radius: 6px;"/>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container" style="background-color: #f8fafc;">
+    <div class="oe_row oe_spaced">
+        <div style="max-width: 900px; margin: 0 auto;">
+            <h2 class="text-center" style="color: #1e293b;">All features</h2>
+            <ul style="margin-top: 16px; line-height: 1.9; color: #334155;">
+                <li>Delete sales, POS, purchase, expense, payroll, manufacturing, inventory, accounting, chart of accounts, project, quality, website/blog, product, chatter and Discuss message data by category.</li>
+                <li>Dashboard with one card per category showing how many records are in the database.</li>
+                <li>Filter &amp; Delete: delete only the documents of a date range, companies or statuses, with a live preview of what will be deleted.</li>
+                <li>Also delete the linked deliveries, receipts, invoices and bills, or keep them: your choice.</li>
+                <li>Choose which tables of a category, and which categories of "Delete All", are deleted.</li>
+                <li>Select records in any list view and delete them with "Delete permanently", lines and moves included.</li>
+                <li>Records still in use are kept and reported, with the cleanup to run first.</li>
+                <li>Technical records the installed apps need are never deleted.</li>
+                <li>Cleans up messages, attachments, followers, activities and XML ids of the deleted records.</li>
+                <li>Saved presets: run a cleanup again in one click, e.g. "quotations older than 30 days".</li>
+                <li>Scheduled cleanups: reset a training database automatically every day, week or month.</li>
+                <li>Complete history of every cleanup: who, when, what and how many records.</li>
+                <li>Restart the related document sequences.</li>
+                <li>Install a new chart of accounts after deleting the old one.</li>
+                <li>Every delete action asks for confirmation and is restricted to administrators.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="text-center" style="max-width: 900px; margin: 0 auto;">
+            <h3 style="color: #1e293b;">Getting started</h3>
+            <p>Take a backup, install the module and open <i>Settings &rarr; Data Remove &rarr; Dashboard</i>.
+               Only administrators (<i>Administration / Settings</i>) can see it.</p>
+        </div>
+    </div>
+</section>

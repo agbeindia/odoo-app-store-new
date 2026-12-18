@@ -1,0 +1,718 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+
+    <t t-name="data_remove.Dashboard">
+        <div class="o_action o_data_remove o_data_remove_root h-100 overflow-auto">
+            <div class="o_data_remove_page container-fluid py-3 px-3 px-lg-4">
+                <!-- Hero: title, actions and totals -->
+                <header class="o_data_remove_hero_panel">
+                    <div class="d-flex flex-wrap align-items-center gap-3">
+                        <div class="o_data_remove_logo"><i class="fa fa-eraser"/></div>
+                        <div class="flex-grow-1 min-w-0">
+                            <div class="o_data_remove_eyebrow">Database cleanup</div>
+                            <h1 class="o_data_remove_h1">Data Remove</h1>
+                            <div class="o_data_remove_muted">Remove test and training data from this database, all companies included.</div>
+                        </div>
+                        <div class="d-flex flex-wrap align-items-center gap-2">
+                            <button class="btn o_data_remove_btn_icon o_data_remove_btn_lg" t-on-click="() => this.load()"
+                                    t-att-disabled="state.loading or state.busyKey" title="Refresh counts" aria-label="Refresh">
+                                <i t-attf-class="fa fa-refresh {{ state.loading ? 'fa-spin' : '' }}"/>
+                            </button>
+                            <button class="btn o_data_remove_btn_ghost o_data_remove_btn_lg" t-on-click="() => this.openLastResult()"
+                                    t-att-disabled="!state.data?.last_result">
+                                <i class="fa fa-file-text-o me-1"/>Last Result
+                            </button>
+                            <button class="btn o_data_remove_btn_ghost o_data_remove_btn_lg" t-on-click="() => this.openHistory()"
+                                    title="Every cleanup run, with who ran it and what was deleted">
+                                <i class="fa fa-history me-1"/>History
+                            </button>
+                            <button class="btn o_data_remove_btn_solid_danger o_data_remove_btn_lg" t-on-click="() => this.onDeleteAll()"
+                                    t-att-disabled="state.busyKey or !state.data?.remove_all_total">
+                                <i t-attf-class="fa {{ state.busyKey === 'all' ? 'fa-circle-o-notch fa-spin' : 'fa-trash-o' }} me-1"/>
+                                Delete All Transactional Data
+                                <span class="o_data_remove_btn_count" t-esc="formatCount(state.data?.remove_all_total)"/>
+                            </button>
+                        </div>
+                    </div>
+                    <div t-if="state.data" class="row g-3 mt-1">
+                        <div t-foreach="stats" t-as="stat" t-key="stat.label" class="col-6 col-lg-3">
+                            <div t-attf-class="o_data_remove_stat o_data_remove_accent_{{ stat.accent }} h-100">
+                                <div class="o_data_remove_icon"><i t-attf-class="fa {{ stat.icon }}"/></div>
+                                <div class="min-w-0">
+                                    <div class="o_data_remove_stat_value" t-esc="formatCount(stat.value)"/>
+                                    <div class="o_data_remove_muted text-truncate" t-esc="stat.label"/>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </header>
+
+                <!-- Warning -->
+                <div class="o_data_remove_notice" role="alert">
+                    <div class="o_data_remove_notice_icon"><i class="fa fa-exclamation-triangle"/></div>
+                    <div class="flex-grow-1 min-w-0">
+                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <span><strong>Destructive tool.</strong> Data is deleted directly from the database and cannot be restored. Take a backup first; test and training databases only.</span>
+                            <button type="button" class="btn btn-link btn-sm p-0 o_data_remove_notice_link"
+                                    t-on-click="() => this.state.showWarning = !this.state.showWarning"
+                                    t-att-aria-expanded="state.showWarning ? 'true' : 'false'">
+                                <t t-if="state.showWarning">Hide details</t>
+                                <t t-else="">Show details</t>
+                                <i t-attf-class="fa fa-chevron-{{ state.showWarning ? 'up' : 'down' }} ms-1"/>
+                            </button>
+                        </div>
+                        <ul t-if="state.showWarning" class="mb-0 mt-2 ps-3">
+                            <li>Data is deleted directly from the database tables using SQL queries. There is no undo.</li>
+                            <li>Do not use it on a production database containing real accounting or transactional data.</li>
+                            <li>Every action applies to <strong>all companies</strong> of this database.</li>
+                            <li>Records still used by data you keep, and technical records the installed apps need, are not deleted; "Last Result" lists them.</li>
+                            <li>Messages, attachments, followers and activities of the deleted records are removed too, and the related document sequences restart at 1.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div t-if="state.busyKey === 'all'" class="o_data_remove_busy">
+                    <i class="fa fa-circle-o-notch fa-spin"/>
+                    Deleting all transactional data. This can take a while, do not close this page.
+                </div>
+
+                <t t-if="state.data">
+                    <!-- Toolbar: search, hide clean, jump to a section -->
+                    <div class="o_data_remove_toolbar">
+                        <div class="o_data_remove_search">
+                            <i class="fa fa-search"/>
+                            <input type="search" class="form-control" placeholder="Search categories and tables…"
+                                   t-model="state.search" aria-label="Search categories"/>
+                        </div>
+                        <button type="button" t-attf-class="o_data_remove_toggle {{ state.hideClean ? 'active' : '' }}"
+                                t-att-aria-pressed="state.hideClean ? 'true' : 'false'"
+                                t-on-click="() => this.state.hideClean = !this.state.hideClean">
+                            <i t-attf-class="fa {{ state.hideClean ? 'fa-check-square' : 'fa-square-o' }}"/>Hide clean
+                        </button>
+                        <nav class="o_data_remove_nav ms-lg-auto" aria-label="Sections">
+                            <a href="#" class="o_data_remove_nav_link" t-on-click.prevent="() => this.scrollToSection('presets')">
+                                <span class="o_data_remove_dot o_data_remove_accent_violet"/>Presets
+                            </a>
+                            <a t-foreach="state.data.groups" t-as="group" t-key="group.key" href="#"
+                               class="o_data_remove_nav_link" t-on-click.prevent="() => this.scrollToSection(group.key)">
+                                <span t-attf-class="o_data_remove_dot o_data_remove_accent_{{ groupAccent(group) }}"/>
+                                <t t-esc="group.label"/>
+                            </a>
+                        </nav>
+                    </div>
+
+                    <!-- Presets -->
+                    <section id="data_remove_section_presets" class="o_data_remove_group o_data_remove_accent_violet mb-4"
+                             t-if="!state.search">
+                        <div class="o_data_remove_group_head">
+                            <span class="o_data_remove_dot"/>
+                            <h4 class="mb-0">Saved Presets</h4>
+                            <span class="o_data_remove_chip" t-esc="state.data.presets.length"/>
+                            <a href="#" class="ms-auto small" t-on-click.prevent="() => this.openPresets()">
+                                Manage presets<i class="fa fa-arrow-right ms-1"/>
+                            </a>
+                        </div>
+                        <div t-if="!state.data.presets.length" class="o_data_remove_empty">
+                            <i class="fa fa-bookmark-o"/>
+                            <span>Save a cleanup you run often with "Save as preset" in the filter and delete dialogs,
+                            to run it again in one click or automatically on a schedule.</span>
+                        </div>
+                        <div t-else="" class="row g-3">
+                            <div t-foreach="state.data.presets" t-as="preset" t-key="preset.id" class="col-12 col-md-6 col-xxl-4">
+                                <div class="o_data_remove_card o_data_remove_filled o_data_remove_preset o_data_remove_accent_violet h-100 d-flex flex-column">
+                                    <i t-attf-class="fa {{ preset.cleanup_icon }} o_data_remove_watermark" aria-hidden="true"/>
+                                    <div class="o_data_remove_card_body flex-grow-1 d-flex flex-column">
+                                        <div class="d-flex align-items-start gap-3">
+                                            <div class="o_data_remove_icon"><i t-attf-class="fa {{ preset.cleanup_icon }}"/></div>
+                                            <div class="flex-grow-1 min-w-0">
+                                                <div class="o_data_remove_title text-truncate" t-esc="preset.name" t-att-title="preset.name"/>
+                                                <div class="o_data_remove_desc">
+                                                    <t t-esc="preset.cleanup_label"/> ·
+                                                    <t t-if="preset.filtered">Filtered</t>
+                                                    <t t-else="">Everything</t>
+                                                </div>
+                                            </div>
+                                            <span t-if="preset.scheduled" class="o_data_remove_chip o_data_remove_chip_accent">
+                                                <i class="fa fa-clock-o"/><t t-esc="preset.schedule"/>
+                                            </span>
+                                            <span t-else="" class="o_data_remove_chip"><i class="fa fa-hand-pointer-o"/>Manual</span>
+                                        </div>
+                                        <dl class="o_data_remove_details">
+                                            <div t-foreach="preset.details" t-as="detail" t-key="detail_index" class="o_data_remove_detail">
+                                                <dt><i t-attf-class="fa {{ detail.icon }}"/><t t-esc="detail.label"/></dt>
+                                                <dd t-esc="detail.value"/>
+                                            </div>
+                                        </dl>
+                                        <div class="o_data_remove_preset_meta">
+                                            <span t-att-title="formatDate(preset.last_run)">
+                                                <i class="fa fa-history"/>
+                                                <t t-if="preset.last_run">Last run <t t-esc="relativeDate(preset.last_run)"/></t>
+                                                <t t-else="">Never run</t>
+                                            </span>
+                                            <span t-if="preset.scheduled and preset.next_run" t-att-title="formatDate(preset.next_run)">
+                                                <i class="fa fa-calendar-check-o"/>Next run <t t-esc="relativeDate(preset.next_run)"/>
+                                            </span>
+                                        </div>
+                                    </div>
+                                    <div class="o_data_remove_card_footer">
+                                        <span t-if="preset.last_state" t-attf-class="o_data_remove_chip o_data_remove_chip_{{ preset.last_state }}">
+                                            <i t-attf-class="fa {{ preset.last_state === 'success' ? 'fa-check' : preset.last_state === 'failed' ? 'fa-times' : 'fa-exclamation' }}"/>
+                                            <t t-esc="preset.last_state_label"/>
+                                        </span>
+                                        <button class="btn btn-sm o_data_remove_btn_ghost ms-auto" t-on-click="() => this.editPreset(preset)"
+                                                t-att-disabled="state.busyKey">
+                                            <i class="fa fa-pencil me-1"/>Edit
+                                        </button>
+                                        <button class="btn btn-sm o_data_remove_btn_danger" t-on-click="() => this.runPreset(preset)"
+                                                t-att-disabled="state.busyKey">
+                                            <i t-attf-class="fa {{ state.busyKey === 'preset_' + preset.id ? 'fa-circle-o-notch fa-spin' : 'fa-play' }} me-1"/>Run
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Card groups -->
+                    <div t-if="!visibleGroups.length" class="o_data_remove_empty mb-4">
+                        <i class="fa fa-search"/>
+                        <span>No category matches. <a href="#" t-on-click.prevent="() => this.clearSearch()">Show everything</a></span>
+                    </div>
+                    <section t-foreach="visibleGroups" t-as="group" t-key="group.key" t-att-id="'data_remove_section_' + group.key"
+                             t-attf-class="o_data_remove_group o_data_remove_accent_{{ groupAccent(group) }} mb-4">
+                        <div class="o_data_remove_group_head">
+                            <span class="o_data_remove_dot"/>
+                            <h4 class="mb-0" t-esc="group.label"/>
+                            <span class="o_data_remove_chip"><t t-esc="formatCount(groupTotal(group))"/> records</span>
+                            <span t-if="group.hiddenCount" class="o_data_remove_muted ms-auto">
+                                <t t-esc="group.hiddenCount"/> hidden
+                            </span>
+                        </div>
+                        <div class="row g-3">
+                            <div t-foreach="group.cards" t-as="card" t-key="card.key"
+                                 class="col-12 col-sm-6 col-xl-4 col-xxl-3">
+                                <t t-call="data_remove.DashboardCard"/>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Tools and footnotes -->
+                    <footer class="o_data_remove_footer">
+                        <div>
+                            <t t-if="lastRun">Last run: <t t-esc="lastRun"/></t>
+                            <t t-if="state.data.hidden">
+                                <t t-if="lastRun"> · </t>
+                                Categories hidden (app not installed): <t t-esc="state.data.hidden"/>
+                            </t>
+                        </div>
+                        <button class="btn btn-link btn-sm p-0" t-on-click="() => this.onRecomputeNames()"
+                                t-att-disabled="state.busyKey">
+                            <i t-attf-class="fa {{ state.busyKey === 'names' ? 'fa-circle-o-notch fa-spin' : 'fa-wrench' }} me-1"/>
+                            Recompute category and location names
+                        </button>
+                    </footer>
+                </t>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="data_remove.DashboardCard">
+        <div t-attf-class="o_data_remove_card o_data_remove_filled h-100 d-flex flex-column {{ card.total ? 'o_data_remove_has_data' : 'o_data_remove_clean' }}">
+            <i t-attf-class="fa {{ card.icon }} o_data_remove_watermark" aria-hidden="true"/>
+            <div class="o_data_remove_card_body flex-grow-1 d-flex flex-column">
+                <div class="d-flex align-items-start gap-3">
+                    <div class="o_data_remove_icon"><i t-attf-class="fa {{ card.icon }}"/></div>
+                    <div class="flex-grow-1 min-w-0">
+                        <div class="o_data_remove_title text-truncate" t-esc="card.label"/>
+                        <div class="o_data_remove_desc" t-esc="card.description"/>
+                    </div>
+                    <span t-if="!card.total" class="o_data_remove_chip o_data_remove_chip_success">
+                        <i class="fa fa-check"/>Clean
+                    </span>
+                    <span t-elif="card.in_remove_all" class="o_data_remove_chip"
+                          title="Also deleted by Delete All Transactional Data">In Delete All</span>
+                </div>
+                <div class="o_data_remove_hero">
+                    <span class="o_data_remove_total" t-esc="formatCount(card.total)"/>
+                    <span class="o_data_remove_muted">records</span>
+                </div>
+                <ul class="o_data_remove_rows list-unstyled mb-0">
+                    <li t-foreach="card.rows" t-as="row" t-key="row.model"
+                        t-att-class="row.count ? '' : 'o_data_remove_zero'" t-att-title="rowTitle(card, row)">
+                        <div class="d-flex align-items-center justify-content-between gap-2">
+                            <span class="text-truncate" t-esc="row.label"/>
+                            <span class="d-flex align-items-center gap-1 flex-shrink-0">
+                                <span class="o_data_remove_num" t-esc="formatCount(row.count)"/>
+                                <button type="button" class="o_data_remove_row_btn" t-att-disabled="state.busyKey or !row.count"
+                                        t-on-click="() => this.viewModelRecords(card, row.model)"
+                                        t-att-title="listTitle(row.label)" t-att-aria-label="listTitle(row.label)">
+                                    <i class="fa fa-list-ul"/>
+                                </button>
+                            </span>
+                        </div>
+                        <div class="o_data_remove_track">
+                            <div class="o_data_remove_fill" t-att-style="'width: ' + share(card, row) + '%'"/>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+            <div class="o_data_remove_card_footer">
+                <button t-if="card.filter" class="btn btn-sm o_data_remove_btn_ghost"
+                        t-on-click="() => this.onFilter(card)" t-att-disabled="state.busyKey or !card.total"
+                        title="Choose which records to delete: dates, companies, status, linked documents">
+                    <i class="fa fa-sliders me-1"/>Filter
+                </button>
+                <button class="btn btn-sm o_data_remove_btn_danger ms-auto" t-on-click="() => this.onDelete(card)"
+                        t-att-disabled="state.busyKey or !card.total">
+                    <i t-attf-class="fa {{ state.busyKey === card.key ? 'fa-circle-o-notch fa-spin' : 'fa-trash-o' }} me-1"/>
+                    Delete all
+                </button>
+            </div>
+        </div>
+    </t>
+
+    <t t-name="data_remove.FilterDialog">
+        <Dialog title="props.card.label" size="'xl'" contentClass="dialogClass" bodyClass="'p-0'">
+            <div class="o_data_remove_filter">
+                <!-- Filters -->
+                <div class="o_data_remove_filter_main">
+                    <div class="o_data_remove_filter_intro">
+                        <div class="o_data_remove_icon"><i t-attf-class="fa {{ props.card.icon }}"/></div>
+                        <div class="flex-grow-1 min-w-0">
+                            <div class="o_data_remove_title">Choose which <t t-esc="filter.document"/> records to delete</div>
+                            <div class="o_data_remove_desc">Empty filters match everything.</div>
+                        </div>
+                        <button t-if="activeFilterCount" type="button" class="btn btn-sm o_data_remove_btn_ghost"
+                                t-on-click="() => this.clearFilters()">
+                            <i class="fa fa-times me-1"/>Clear
+                            <span class="o_data_remove_btn_count" t-esc="activeFilterCount"/>
+                        </button>
+                    </div>
+
+                    <section t-if="filter.date_label" class="o_data_remove_step">
+                        <div class="o_data_remove_step_head">
+                            <span class="o_data_remove_step_icon"><i class="fa fa-calendar"/></span>
+                            <span t-esc="filter.date_label"/>
+                        </div>
+                        <div class="o_data_remove_segmented" role="group" aria-label="Quick dates">
+                            <button t-foreach="presets" t-as="preset" t-key="preset_index" type="button"
+                                    t-attf-class="{{ isPresetActive(preset) ? 'active' : '' }}"
+                                    t-on-click="() => this.applyPreset(preset)" t-esc="preset.label"/>
+                        </div>
+                        <div class="o_data_remove_daterange">
+                            <label class="o_data_remove_field">
+                                <span>From</span>
+                                <input type="date" class="form-control" t-model="state.dateFrom" t-on-change="() => this.onChange()"/>
+                            </label>
+                            <i class="fa fa-long-arrow-right o_data_remove_muted"/>
+                            <label class="o_data_remove_field">
+                                <span>To</span>
+                                <input type="date" class="form-control" t-model="state.dateTo" t-on-change="() => this.onChange()"/>
+                            </label>
+                        </div>
+                        <div t-if="dateError" class="o_data_remove_error"><i class="fa fa-exclamation-circle me-1"/><t t-esc="dateError"/></div>
+                    </section>
+
+                    <section t-if="filter.search_groups.length" class="o_data_remove_step">
+                        <div class="o_data_remove_step_head">
+                            <span class="o_data_remove_step_icon"><i class="fa fa-filter"/></span>
+                            <span>Filters</span>
+                            <span class="o_data_remove_hint">The filters of the list view</span>
+                        </div>
+                        <div class="o_data_remove_filter_groups">
+                            <div t-foreach="filter.search_groups" t-as="group" t-key="group_index" class="o_data_remove_chips">
+                                <button t-foreach="group" t-as="item" t-key="item.name" type="button"
+                                        t-attf-class="o_data_remove_toggle {{ state.searchFilters.includes(item.name) ? 'active' : '' }}"
+                                        t-att-aria-pressed="state.searchFilters.includes(item.name) ? 'true' : 'false'"
+                                        t-on-click="() => this.toggle(state.searchFilters, item.name)">
+                                    <i t-if="state.searchFilters.includes(item.name)" class="fa fa-check"/>
+                                    <t t-esc="item.label"/>
+                                </button>
+                            </div>
+                        </div>
+                        <div class="o_data_remove_hint mt-2">Like in the list view: filters of the same group match any of them, groups are combined.</div>
+                    </section>
+
+                    <section t-if="showCompanies" class="o_data_remove_step">
+                        <div class="o_data_remove_step_head">
+                            <span class="o_data_remove_step_icon"><i class="fa fa-building-o"/></span>
+                            <span>Companies</span>
+                            <span class="o_data_remove_hint">None selected: all companies</span>
+                        </div>
+                        <div class="o_data_remove_chips">
+                            <button t-foreach="props.companies" t-as="company" t-key="company.id" type="button"
+                                    t-attf-class="o_data_remove_toggle {{ state.companyIds.includes(company.id) ? 'active' : '' }}"
+                                    t-att-aria-pressed="state.companyIds.includes(company.id) ? 'true' : 'false'"
+                                    t-on-click="() => this.toggle(state.companyIds, company.id)">
+                                <i t-if="state.companyIds.includes(company.id)" class="fa fa-check"/>
+                                <t t-esc="company.name"/>
+                            </button>
+                        </div>
+                    </section>
+
+                    <section t-if="filter.states.length" class="o_data_remove_step">
+                        <div class="o_data_remove_step_head">
+                            <span class="o_data_remove_step_icon"><i class="fa fa-flag-o"/></span>
+                            <span>Status</span>
+                            <span class="o_data_remove_hint">None selected: every status</span>
+                        </div>
+                        <div class="o_data_remove_chips">
+                            <button t-foreach="filter.states" t-as="option" t-key="option[0]" type="button"
+                                    t-attf-class="o_data_remove_toggle {{ state.states.includes(option[0]) ? 'active' : '' }}"
+                                    t-att-aria-pressed="state.states.includes(option[0]) ? 'true' : 'false'"
+                                    t-on-click="() => this.toggle(state.states, option[0])">
+                                <i t-if="state.states.includes(option[0])" class="fa fa-check"/>
+                                <t t-esc="option[1]"/>
+                            </button>
+                        </div>
+                    </section>
+
+                    <section t-foreach="filter.choices" t-as="choice" t-key="choice.field" class="o_data_remove_step">
+                        <div class="o_data_remove_step_head">
+                            <span class="o_data_remove_step_icon"><i class="fa fa-tag"/></span>
+                            <span t-esc="choice.label"/>
+                            <span class="o_data_remove_hint">None selected: all</span>
+                        </div>
+                        <div class="o_data_remove_chips">
+                            <button t-foreach="choice.options" t-as="option" t-key="option[0]" type="button"
+                                    t-attf-class="o_data_remove_toggle {{ choiceValues(choice.field).includes(option[0]) ? 'active' : '' }}"
+                                    t-att-aria-pressed="choiceValues(choice.field).includes(option[0]) ? 'true' : 'false'"
+                                    t-on-click="() => this.toggleChoice(choice.field, option[0])">
+                                <i t-if="choiceValues(choice.field).includes(option[0])" class="fa fa-check"/>
+                                <t t-esc="option[1]"/>
+                            </button>
+                        </div>
+                    </section>
+
+                    <section t-if="filter.has_active" class="o_data_remove_step">
+                        <div class="o_data_remove_step_head">
+                            <span class="o_data_remove_step_icon"><i class="fa fa-archive"/></span>
+                            <span>Active or archived</span>
+                        </div>
+                        <div class="o_data_remove_segmented" role="group" aria-label="Active or archived">
+                            <button type="button" t-attf-class="{{ !state.active ? 'active' : '' }}" t-on-click="() => this.setActive(false)">All</button>
+                            <button type="button" t-attf-class="{{ state.active === 'active' ? 'active' : '' }}" t-on-click="() => this.setActive('active')">Active only</button>
+                            <button type="button" t-attf-class="{{ state.active === 'archived' ? 'active' : '' }}" t-on-click="() => this.setActive('archived')">Archived only</button>
+                        </div>
+                    </section>
+
+                    <section t-if="filter.links.length" class="o_data_remove_step">
+                        <div class="o_data_remove_step_head">
+                            <span class="o_data_remove_step_icon"><i class="fa fa-link"/></span>
+                            <span>Also delete linked documents</span>
+                        </div>
+                        <div class="o_data_remove_switches">
+                            <label t-foreach="filter.links" t-as="link" t-key="link.key"
+                                   t-attf-class="o_data_remove_switch_row {{ state.links.includes(link.key) ? 'active' : '' }}">
+                                <span class="form-check form-switch m-0">
+                                    <input type="checkbox" class="form-check-input" role="switch"
+                                           t-att-checked="state.links.includes(link.key)"
+                                           t-on-change="() => this.toggleLink(link.key)"/>
+                                </span>
+                                <span class="flex-grow-1 min-w-0" t-esc="link.label"/>
+                                <span class="o_data_remove_chip" t-esc="formatCount(linkTotal(link.key))"/>
+                            </label>
+                        </div>
+                        <div class="o_data_remove_hint mt-2">Unchecked linked documents are kept; they only lose their link.</div>
+                    </section>
+                </div>
+
+                <!-- Preview -->
+                <aside class="o_data_remove_filter_preview">
+                    <div class="o_data_remove_eyebrow">Will be deleted</div>
+                    <div class="o_data_remove_preview_total">
+                        <span class="o_data_remove_total" t-esc="state.preview and !dateError ? formatCount(total) : '–'"/>
+                        <span class="o_data_remove_muted">records</span>
+                        <i t-if="state.loading" class="fa fa-circle-o-notch fa-spin o_data_remove_muted ms-auto"/>
+                    </div>
+                    <t t-if="state.preview and !dateError">
+                        <div class="o_data_remove_preview_block">
+                            <div class="o_data_remove_preview_title d-flex justify-content-between gap-2">
+                                <span t-esc="props.card.label"/>
+                                <span class="o_data_remove_hint">Uncheck the tables to keep</span>
+                            </div>
+                            <ul class="o_data_remove_rows list-unstyled mb-0">
+                                <li t-foreach="state.preview.rows" t-as="row" t-key="row.model"
+                                    t-attf-class="{{ row.count ? '' : 'o_data_remove_zero' }} {{ isModelChecked(row.model) ? '' : 'o_data_remove_excluded' }}">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <input type="checkbox" class="form-check-input m-0 flex-shrink-0"
+                                               t-att-id="'data_remove_model_' + row_index"
+                                               t-att-checked="isModelChecked(row.model)"
+                                               t-att-disabled="isModelLocked(row.model)"
+                                               t-on-change="() => this.toggleModel(row.model)"/>
+                                        <label class="flex-grow-1 text-truncate mb-0" t-att-for="'data_remove_model_' + row_index"
+                                               t-att-title="isModelLocked(row.model) ? lockTitle(row.model) : row.label">
+                                            <t t-esc="row.label"/>
+                                            <i t-if="isModelLocked(row.model)" class="fa fa-lock ms-1 o_data_remove_lock"/>
+                                            <span t-if="isOptionalModel(row.model)" class="o_data_remove_optional_note">only when checked</span>
+                                        </label>
+                                        <span class="o_data_remove_num" t-esc="formatCount(row.count)"/>
+                                        <button type="button" class="o_data_remove_row_btn" t-att-disabled="!row.count"
+                                                t-on-click="() => this.viewModel(row.model)"
+                                                t-att-title="listTitle(row.label)" t-att-aria-label="listTitle(row.label)">
+                                            <i class="fa fa-list-ul"/>
+                                        </button>
+                                    </div>
+                                    <div class="o_data_remove_track">
+                                        <div class="o_data_remove_fill" t-att-style="'width: ' + (isModelChecked(row.model) ? share(row, mainTotal) : 0) + '%'"/>
+                                    </div>
+                                </li>
+                            </ul>
+                            <div t-if="state.preview.rows.some((row) => !isRootModel(row.model) and lockedBy(row.model).length)"
+                                 class="o_data_remove_hint mt-2">
+                                <i class="fa fa-lock me-1"/>Locked tables cannot exist without a checked table, so they are deleted with it.
+                            </div>
+                            <div t-if="state.excludedModels.length" class="o_data_remove_hint mt-2">
+                                <i class="fa fa-info-circle me-1"/>Unchecked records are kept: they only lose their link to the deleted documents, or keep them when they cannot exist without them (e.g. order lines keep their orders).
+                            </div>
+                        </div>
+                        <div t-foreach="checkedLinks" t-as="link" t-key="link.key" class="o_data_remove_preview_block">
+                            <div class="o_data_remove_preview_title"><i class="fa fa-link me-1"/><t t-esc="link.label"/></div>
+                            <ul class="o_data_remove_rows list-unstyled mb-0">
+                                <li t-foreach="link.rows" t-as="row" t-key="row.model" t-att-class="row.count ? '' : 'o_data_remove_zero'">
+                                    <div class="d-flex align-items-center gap-2">
+                                        <span class="flex-grow-1 text-truncate" t-esc="row.label"/>
+                                        <span class="o_data_remove_num" t-esc="formatCount(row.count)"/>
+                                        <button type="button" class="o_data_remove_row_btn" t-att-disabled="!row.count"
+                                                t-on-click="() => this.viewModel(row.model, link.key)"
+                                                t-att-title="listTitle(row.label)" t-att-aria-label="listTitle(row.label)">
+                                            <i class="fa fa-list-ul"/>
+                                        </button>
+                                    </div>
+                                    <div class="o_data_remove_track">
+                                        <div class="o_data_remove_fill" t-att-style="'width: ' + share(row, link.total) + '%'"/>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </t>
+                    <div class="o_data_remove_notes">
+                        <div t-if="filter.note"><i class="fa fa-info-circle"/><span t-esc="filter.note"/></div>
+                        <div t-if="filter.excluded.length">
+                            <i class="fa fa-info-circle"/>
+                            <span>Not deleted by a filtered cleanup: <t t-esc="filter.excluded.join(', ')"/></span>
+                        </div>
+                        <div><i class="fa fa-info-circle"/><span>Document numbering is not restarted.</span></div>
+                    </div>
+                </aside>
+            </div>
+            <t t-set-slot="footer">
+                <div class="o_data_remove_dialog_footer">
+                    <button class="btn o_data_remove_btn_ghost" t-on-click="() => this.onSavePreset()" t-att-disabled="dateError"
+                            title="Save these filters to run this cleanup again later, or on a schedule">
+                        <i class="fa fa-bookmark-o me-1"/>Save as preset
+                    </button>
+                    <button class="btn o_data_remove_btn_ghost ms-auto" t-on-click="props.close">Cancel</button>
+                    <button class="btn o_data_remove_btn_solid_danger" t-on-click="() => this.onDelete()" t-att-disabled="!canDelete">
+                        <i class="fa fa-trash-o me-1"/>
+                        Delete <t t-esc="state.preview and !dateError ? formatCount(total) : ''"/> records
+                    </button>
+                </div>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="data_remove.ChecklistDialog">
+        <Dialog title="props.title" size="'md'" contentClass="dialogClass">
+            <div class="o_data_remove_checklist">
+                <div class="o_data_remove_run_head">
+                    <div class="o_data_remove_icon"><i t-attf-class="fa {{ props.icon || 'fa-trash-o' }}"/></div>
+                    <div class="flex-grow-1 min-w-0">
+                        <div class="o_data_remove_title" t-esc="props.title"/>
+                        <div class="o_data_remove_desc" t-esc="props.intro"/>
+                    </div>
+                    <div class="o_data_remove_segmented o_data_remove_select_all" role="group" aria-label="Select">
+                        <button type="button" t-on-click="() => this.selectAll(true)"
+                                t-attf-class="{{ state.items.length and state.selected.length === state.items.length ? 'active' : '' }}">All</button>
+                        <button type="button" t-on-click="() => this.selectAll(false)"
+                                t-attf-class="{{ !state.selected.length ? 'active' : '' }}">None</button>
+                    </div>
+                </div>
+
+                <div t-if="state.loading" class="o_data_remove_empty"><i class="fa fa-circle-o-notch fa-spin"/>Loading…</div>
+                <ul t-else="" class="o_data_remove_items list-unstyled mb-0">
+                    <li t-foreach="state.items" t-as="item" t-key="item.key"
+                        t-attf-class="o_data_remove_item {{ isChecked(item) ? 'active' : '' }} {{ lockedBy(item).length ? 'locked' : '' }} {{ itemCount(item) ? '' : 'o_data_remove_zero' }}">
+                        <div class="d-flex align-items-center gap-2">
+                            <input type="checkbox" class="form-check-input m-0 flex-shrink-0" t-att-id="'data_remove_item_' + item_index"
+                                   t-att-checked="isChecked(item)" t-att-disabled="lockedBy(item).length"
+                                   t-on-change="() => this.toggle(item.key)"/>
+                            <label class="flex-grow-1 min-w-0 mb-0" t-att-for="'data_remove_item_' + item_index"
+                                   t-att-title="lockedBy(item).length ? lockTitle(item) : item.label">
+                                <span class="o_data_remove_item_label text-truncate" t-esc="item.label"/>
+                                <span t-if="lockedBy(item).length" class="o_data_remove_lock_note">
+                                    <i class="fa fa-lock"/>with <t t-esc="lockedBy(item).join(', ')"/>
+                                </span>
+                                <span t-if="item.optional" class="o_data_remove_lock_note">
+                                    <i class="fa fa-hand-pointer-o"/>only deleted when checked
+                                </span>
+                            </label>
+                            <button t-if="lockedBy(item).length and item.linkedCount !== item.count" type="button"
+                                    class="btn btn-link btn-sm p-0 o_data_remove_partial_btn" t-on-click="() => this.togglePartial(item)">
+                                <t t-if="isPartial(item)">All of them</t>
+                                <t t-else="">Only the linked ones</t>
+                            </button>
+                            <span class="o_data_remove_chip o_data_remove_count_chip" t-esc="formatCount(itemCount(item))"/>
+                        </div>
+                        <div class="o_data_remove_track">
+                            <div class="o_data_remove_fill" t-att-style="'width: ' + share(item) + '%'"/>
+                        </div>
+                    </li>
+                </ul>
+
+                <div class="o_data_remove_run_preview">
+                    <div class="o_data_remove_eyebrow">Will be deleted</div>
+                    <div class="o_data_remove_preview_total mb-0">
+                        <span class="o_data_remove_total" t-esc="state.loading ? '–' : formatCount(total)"/>
+                        <span class="o_data_remove_muted">records</span>
+                        <span class="o_data_remove_muted ms-auto">
+                            <t t-esc="effective.size"/> / <t t-esc="state.items.length"/> selected
+                        </span>
+                    </div>
+                </div>
+
+                <div t-if="props.notes" class="o_data_remove_notes">
+                    <div t-foreach="props.notes" t-as="note" t-key="note_index">
+                        <i class="fa fa-info-circle"/><span t-esc="note"/>
+                    </div>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <div class="o_data_remove_dialog_footer">
+                    <button t-if="props.onSavePreset" class="btn o_data_remove_btn_ghost" t-on-click="() => this.onSavePreset()"
+                            t-att-disabled="state.loading or !state.selected.length">
+                        <i class="fa fa-bookmark-o me-1"/>Save as preset
+                    </button>
+                    <button class="btn o_data_remove_btn_ghost ms-auto" t-on-click="props.close">Cancel</button>
+                    <button class="btn o_data_remove_btn_solid_danger" t-on-click="() => this.onConfirm()"
+                            t-att-disabled="state.loading or !state.selected.length or !total">
+                        <i class="fa fa-trash-o me-1"/>Delete <t t-esc="formatCount(total)"/> records
+                    </button>
+                </div>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="data_remove.RunPresetDialog">
+        <Dialog title.translate="Run preset" size="'md'" contentClass="'o_data_remove o_data_remove_dialog o_data_remove_accent_violet'">
+            <div class="o_data_remove_run">
+                <div class="o_data_remove_run_head">
+                    <div class="o_data_remove_icon"><i t-attf-class="fa {{ props.preset.cleanup_icon }}"/></div>
+                    <div class="flex-grow-1 min-w-0">
+                        <div class="o_data_remove_title text-truncate" t-esc="props.preset.name"/>
+                        <div class="o_data_remove_desc">
+                            <t t-esc="props.preset.cleanup_label"/> ·
+                            <t t-if="props.preset.filtered">Filtered</t>
+                            <t t-else="">Everything</t>
+                        </div>
+                    </div>
+                    <span t-if="props.preset.scheduled" class="o_data_remove_chip o_data_remove_chip_accent">
+                        <i class="fa fa-clock-o"/><t t-esc="props.preset.schedule"/>
+                    </span>
+                </div>
+
+                <dl t-if="props.preset.details.length" class="o_data_remove_details mt-0">
+                    <div t-foreach="props.preset.details" t-as="detail" t-key="detail_index" class="o_data_remove_detail">
+                        <dt><i t-attf-class="fa {{ detail.icon }}"/><t t-esc="detail.label"/></dt>
+                        <dd t-esc="detail.value"/>
+                    </div>
+                </dl>
+
+                <div class="o_data_remove_run_preview">
+                    <div class="o_data_remove_eyebrow">Will be deleted now</div>
+                    <div class="o_data_remove_preview_total">
+                        <span class="o_data_remove_total" t-esc="state.preview ? formatCount(state.preview.total) : '–'"/>
+                        <span class="o_data_remove_muted">records</span>
+                        <i t-if="state.loading" class="fa fa-circle-o-notch fa-spin o_data_remove_muted ms-auto"/>
+                    </div>
+                    <ul t-if="state.preview and state.preview.rows.length" class="o_data_remove_rows list-unstyled mb-0">
+                        <li t-foreach="state.preview.rows" t-as="row" t-key="row_index" t-att-class="row.count ? '' : 'o_data_remove_zero'">
+                            <div class="d-flex justify-content-between gap-2">
+                                <span class="text-truncate" t-esc="row.label"/>
+                                <span class="o_data_remove_num" t-esc="formatCount(row.count)"/>
+                            </div>
+                            <div class="o_data_remove_track">
+                                <div class="o_data_remove_fill" t-att-style="'width: ' + share(row) + '%'"/>
+                            </div>
+                        </li>
+                    </ul>
+                    <div t-if="state.preview and !state.preview.total" class="o_data_remove_hint mt-2">
+                        <i class="fa fa-check-circle me-1"/>Nothing matches this preset right now.
+                    </div>
+                </div>
+
+                <div class="o_data_remove_preset_meta mt-0">
+                    <span t-att-title="props.formatDate(props.preset.last_run)">
+                        <i class="fa fa-history"/>
+                        <t t-if="props.preset.last_run">Last run <t t-esc="props.relativeDate(props.preset.last_run)"/></t>
+                        <t t-else="">Never run</t>
+                    </span>
+                    <span t-if="props.preset.scheduled and props.preset.next_run" t-att-title="props.formatDate(props.preset.next_run)">
+                        <i class="fa fa-calendar-check-o"/>Next run <t t-esc="props.relativeDate(props.preset.next_run)"/>
+                    </span>
+                </div>
+
+                <div class="o_data_remove_run_warning">
+                    <i class="fa fa-exclamation-triangle"/>
+                    <span>These records are permanently deleted from the database, in all companies. There is no undo.
+                    Records still used by data you keep are not deleted.</span>
+                </div>
+            </div>
+            <t t-set-slot="footer">
+                <div class="o_data_remove_dialog_footer">
+                    <button class="btn o_data_remove_btn_ghost ms-auto" t-on-click="props.close">Cancel</button>
+                    <button class="btn o_data_remove_btn_solid_danger" t-on-click="() => this.onRun()"
+                            t-att-disabled="state.loading or !state.preview or !state.preview.total">
+                        <i class="fa fa-play me-1"/>
+                        Delete <t t-esc="state.preview ? formatCount(state.preview.total) : ''"/> records now
+                    </button>
+                </div>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="data_remove.SavePresetDialog">
+        <Dialog title.translate="Save as preset" size="'md'" contentClass="'o_data_remove o_data_remove_dialog o_data_remove_accent_violet'">
+            <label class="form-label fw-semibold" for="data_remove_preset_name">Name</label>
+            <input id="data_remove_preset_name" class="form-control mb-3" t-model="state.name"
+                   placeholder="e.g. Monthly training reset" t-on-keydown="(ev) => ev.key === 'Enter' and this.onSave()"/>
+            <t t-if="props.withDateRule">
+                <div class="fw-semibold mb-1">Dates at each run</div>
+                <div class="form-check">
+                    <input class="form-check-input" type="radio" id="data_remove_rule_fixed" name="data_remove_rule"
+                           t-att-checked="state.dateRule === 'fixed'" t-on-change="() => this.state.dateRule = 'fixed'"/>
+                    <label class="form-check-label" for="data_remove_rule_fixed">Keep the dates selected now</label>
+                </div>
+                <div class="form-check d-flex flex-wrap align-items-center gap-2">
+                    <input class="form-check-input" type="radio" id="data_remove_rule_older" name="data_remove_rule"
+                           t-att-checked="state.dateRule === 'older'" t-on-change="() => this.state.dateRule = 'older'"/>
+                    <label class="form-check-label" for="data_remove_rule_older">Only documents older than</label>
+                    <input type="number" min="1" class="form-control form-control-sm w-auto" style="max-width: 6rem"
+                           t-model.number="state.days" t-on-focus="() => this.state.dateRule = 'older'" aria-label="Days"/>
+                    <span>days</span>
+                </div>
+                <div class="text-muted small mt-2">Status, company and linked documents filters are saved as they are.</div>
+            </t>
+            <div class="text-muted small mt-2">
+                You can run the preset from the dashboard, and schedule it from Presets.
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary" t-on-click="() => this.onSave()" t-att-disabled="!canSave">
+                    <i class="fa fa-bookmark me-1"/>Save
+                </button>
+                <button class="btn btn-secondary" t-on-click="props.close">Cancel</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="data_remove.LastResultDialog">
+        <Dialog title.translate="Last Result" size="'lg'" contentClass="'o_data_remove o_data_remove_dialog'">
+            <div t-if="props.lastRun" class="text-muted mb-2">Run on <t t-esc="props.lastRun"/></div>
+            <pre class="o_data_remove_log bg-100 border rounded p-3 mb-0" t-esc="props.lastResult"/>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary" t-on-click="props.close">Close</button>
+            </t>
+        </Dialog>
+    </t>
+
+</templates>

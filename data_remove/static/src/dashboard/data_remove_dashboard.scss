@@ -1,0 +1,1459 @@
+// Palette: the first three slots of the validated categorical palette (one per
+// dashboard section), the "good" status color and a violet for presets. The
+// dark steps are in data_remove_dashboard.dark.scss (Odoo's dark bundle).
+.o_data_remove {
+    --dr-blue: #2a78d6;
+    --dr-orange: #eb6834;
+    --dr-aqua: #1baf7a;
+    --dr-violet: #4a3aa7;
+    --dr-success: #0ca30c;
+    --dr-danger: #{$danger};
+    --dr-accent: var(--dr-blue);
+    --dr-surface: #{$o-view-background-color};
+    --dr-border: #{rgba($border-color, 0.9)};
+    --dr-track: #{rgba($gray-500, 0.18)};
+    --dr-muted: #{$text-muted};
+    --dr-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 1px 3px rgba(16, 24, 40, 0.06);
+    --dr-shadow-hover: 0 12px 24px -8px rgba(16, 24, 40, 0.14), 0 4px 8px -4px rgba(16, 24, 40, 0.06);
+    --dr-radius: 1rem;
+    --dr-page: #{$gray-100};
+
+    .min-w-0 {
+        min-width: 0;
+    }
+
+    .o_data_remove_page {
+        max-width: 1600px;
+    }
+
+    .o_data_remove_muted {
+        color: var(--dr-muted);
+        font-size: 0.8125rem;
+    }
+
+    .o_data_remove_logo {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 3.25rem;
+        height: 3.25rem;
+        border-radius: 0.9rem;
+        font-size: 1.35rem;
+        color: #fff;
+        background: linear-gradient(135deg, var(--dr-danger), color-mix(in srgb, var(--dr-danger) 60%, var(--dr-violet)));
+        box-shadow: 0 8px 18px -8px color-mix(in srgb, var(--dr-danger) 70%, transparent);
+    }
+
+    .o_data_remove_eyebrow {
+        font-size: 0.7rem;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--dr-accent);
+    }
+
+    .o_data_remove_h1 {
+        margin: 0.1rem 0 0.15rem;
+        font-size: 1.75rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+    }
+
+    // accents ----------------------------------------------------------
+    .o_data_remove_accent_blue { --dr-accent: var(--dr-blue); }
+    .o_data_remove_accent_orange { --dr-accent: var(--dr-orange); }
+    .o_data_remove_accent_aqua { --dr-accent: var(--dr-aqua); }
+    .o_data_remove_accent_violet { --dr-accent: var(--dr-violet); }
+    .o_data_remove_accent_success { --dr-accent: var(--dr-success); }
+
+    // icon tile: accent on a light tint of itself
+    .o_data_remove_icon {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        border-radius: 0.75rem;
+        font-size: 1.15rem;
+        color: var(--dr-accent);
+        background-color: color-mix(in srgb, var(--dr-accent) 13%, transparent);
+    }
+
+    // chips ------------------------------------------------------------
+    .o_data_remove_chip {
+        flex-shrink: 0;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+        padding: 0.2rem 0.6rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        white-space: nowrap;
+        color: var(--dr-muted);
+        background-color: var(--dr-track);
+    }
+
+    .o_data_remove_chip_accent {
+        color: var(--dr-accent);
+        background-color: color-mix(in srgb, var(--dr-accent) 12%, transparent);
+    }
+
+    .o_data_remove_chip_success {
+        color: var(--dr-success);
+        background-color: color-mix(in srgb, var(--dr-success) 12%, transparent);
+    }
+
+    .o_data_remove_chip_warning {
+        color: #{$warning};
+        background-color: #{rgba($warning, 0.14)};
+    }
+
+    .o_data_remove_chip_failed {
+        color: var(--dr-danger);
+        background-color: color-mix(in srgb, var(--dr-danger) 12%, transparent);
+    }
+
+    // summary tiles ----------------------------------------------------
+    .o_data_remove_stat {
+        display: flex;
+        align-items: center;
+        gap: 0.875rem;
+        padding: 1rem 1.125rem;
+        border: 1px solid var(--dr-border);
+        border-radius: var(--dr-radius);
+        background-color: var(--dr-surface);
+        box-shadow: var(--dr-shadow);
+    }
+
+    .o_data_remove_stat_value {
+        font-size: 1.6rem;
+        font-weight: 700;
+        line-height: 1.1;
+        font-variant-numeric: tabular-nums;
+        letter-spacing: -0.01em;
+    }
+
+    // section headers --------------------------------------------------
+    .o_data_remove_group_head {
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+        margin-bottom: 1rem;
+    }
+
+    .o_data_remove_dot {
+        width: 0.625rem;
+        height: 0.625rem;
+        border-radius: 50%;
+        background-color: var(--dr-accent);
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--dr-accent) 18%, transparent);
+    }
+
+    // cards ------------------------------------------------------------
+    .o_data_remove_card {
+        position: relative;
+        overflow: hidden;
+        border: 1px solid var(--dr-border);
+        border-radius: var(--dr-radius);
+        background-color: var(--dr-surface);
+        box-shadow: var(--dr-shadow);
+        transition: box-shadow 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+
+        // accent wash in the top of the card
+        &::before {
+            content: "";
+            position: absolute;
+            inset: 0 0 auto 0;
+            height: 5.5rem;
+            background: linear-gradient(
+                180deg,
+                color-mix(in srgb, var(--dr-accent) 7%, transparent),
+                transparent
+            );
+            pointer-events: none;
+        }
+
+        &:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--dr-shadow-hover);
+            border-color: color-mix(in srgb, var(--dr-accent) 35%, var(--dr-border));
+        }
+
+        > * {
+            position: relative;
+        }
+    }
+
+    .o_data_remove_card_body {
+        padding: 1.125rem 1.25rem 1rem;
+    }
+
+    .o_data_remove_title {
+        font-size: 1rem;
+        font-weight: 600;
+        line-height: 1.3;
+    }
+
+    .o_data_remove_desc {
+        margin-top: 0.125rem;
+        font-size: 0.8125rem;
+        line-height: 1.35;
+        color: var(--dr-muted);
+    }
+
+    .o_data_remove_summary {
+        margin-top: 0.5rem;
+        font-size: 0.8125rem;
+        color: var(--dr-muted);
+    }
+
+    .o_data_remove_hero {
+        display: flex;
+        align-items: baseline;
+        gap: 0.4rem;
+        margin: 1rem 0 0.875rem;
+    }
+
+    .o_data_remove_total {
+        font-size: 2.125rem;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+    }
+
+    // tables of the card, each with its part of the card total
+    .o_data_remove_rows {
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+        font-size: 0.8125rem;
+
+        li.o_data_remove_zero {
+            color: var(--dr-muted);
+        }
+    }
+
+    .o_data_remove_num {
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+    }
+
+    .o_data_remove_track {
+        height: 4px;
+        margin-top: 0.3rem;
+        border-radius: 4px;
+        background-color: var(--dr-track);
+        overflow: hidden;
+    }
+
+    .o_data_remove_fill {
+        height: 100%;
+        border-radius: 4px;
+        background-color: var(--dr-accent);
+        transition: width 0.4s ease;
+    }
+
+    .o_data_remove_card_footer {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.75rem 1.25rem;
+        border-top: 1px solid var(--dr-border);
+        background-color: color-mix(in srgb, var(--dr-track) 35%, transparent);
+    }
+
+    .o_data_remove_clean {
+        .o_data_remove_total {
+            color: var(--dr-success);
+        }
+
+        .o_data_remove_icon {
+            color: var(--dr-success);
+            background-color: color-mix(in srgb, var(--dr-success) 13%, transparent);
+        }
+
+        &::before {
+            background: linear-gradient(
+                180deg,
+                color-mix(in srgb, var(--dr-success) 6%, transparent),
+                transparent
+            );
+        }
+    }
+
+    // filled cards: a light tint of the accent over the surface; the text
+    // keeps the normal (dark, or light in dark mode) colors
+    .o_data_remove_card.o_data_remove_filled {
+        border-color: color-mix(in srgb, var(--dr-accent) 22%, var(--dr-border));
+        background:
+            radial-gradient(120% 90% at 100% 0%, color-mix(in srgb, var(--dr-accent) 10%, transparent), transparent 60%),
+            linear-gradient(
+                150deg,
+                color-mix(in srgb, var(--dr-accent) 15%, var(--dr-surface)),
+                color-mix(in srgb, var(--dr-accent) 6%, var(--dr-surface))
+            );
+        box-shadow: 0 8px 20px -14px color-mix(in srgb, var(--dr-accent) 60%, transparent);
+
+        &::before {
+            display: none;
+        }
+
+        &:hover {
+            border-color: color-mix(in srgb, var(--dr-accent) 45%, var(--dr-border));
+            box-shadow: 0 16px 30px -16px color-mix(in srgb, var(--dr-accent) 70%, transparent);
+        }
+
+        &.o_data_remove_clean {
+            --dr-accent: var(--dr-success);
+        }
+
+        .o_data_remove_watermark {
+            position: absolute;
+            right: -0.75rem;
+            bottom: 3.5rem;
+            font-size: 7rem;
+            line-height: 1;
+            color: color-mix(in srgb, var(--dr-accent) 12%, transparent);
+            pointer-events: none;
+        }
+
+        .o_data_remove_icon {
+            color: var(--dr-accent);
+            background-color: color-mix(in srgb, var(--dr-accent) 16%, var(--dr-surface));
+        }
+
+        .o_data_remove_chip {
+            background-color: color-mix(in srgb, var(--dr-accent) 12%, var(--dr-surface));
+        }
+
+        .o_data_remove_track {
+            background-color: color-mix(in srgb, var(--dr-accent) 16%, transparent);
+        }
+
+        .o_data_remove_card_footer {
+            border-top-color: color-mix(in srgb, var(--dr-accent) 16%, var(--dr-border));
+            background-color: color-mix(in srgb, var(--dr-accent) 7%, transparent);
+        }
+    }
+
+    // buttons ----------------------------------------------------------
+    .o_data_remove_btn_icon,
+    .o_data_remove_btn_ghost,
+    .o_data_remove_btn_danger {
+        border-radius: 999px;
+        font-weight: 500;
+        border: 1px solid transparent;
+        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .o_data_remove_btn_icon {
+        width: 2rem;
+        height: 2rem;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .o_data_remove_btn_icon,
+    .o_data_remove_btn_ghost {
+        color: inherit;
+        background-color: var(--dr-surface);
+        border-color: var(--dr-border);
+
+        &:hover:not(:disabled) {
+            color: var(--dr-accent);
+            border-color: color-mix(in srgb, var(--dr-accent) 45%, var(--dr-border));
+            background-color: color-mix(in srgb, var(--dr-accent) 8%, var(--dr-surface));
+        }
+    }
+
+    .o_data_remove_btn_ghost {
+        padding: 0.3rem 0.85rem;
+    }
+
+    .o_data_remove_btn_danger {
+        padding: 0.3rem 0.95rem;
+        color: var(--dr-danger);
+        background-color: color-mix(in srgb, var(--dr-danger) 9%, transparent);
+
+        &:hover:not(:disabled) {
+            color: #fff;
+            background-color: var(--dr-danger);
+        }
+    }
+
+    .o_data_remove_btn_icon:disabled,
+    .o_data_remove_btn_ghost:disabled,
+    .o_data_remove_btn_danger:disabled {
+        opacity: 0.45;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .o_data_remove_card,
+        .o_data_remove_fill {
+            transition: none;
+        }
+
+        .o_data_remove_card:hover {
+            transform: none;
+        }
+    }
+}
+
+// page ---------------------------------------------------------------
+.o_data_remove_root {
+    background-color: var(--dr-page);
+
+    .o_data_remove_page {
+        padding-top: 1.25rem;
+        padding-bottom: 2rem;
+    }
+
+    .o_data_remove_hero_panel {
+        position: relative;
+        margin-bottom: 1rem;
+        padding: 1.5rem;
+        border: 1px solid var(--dr-border);
+        border-radius: 1.25rem;
+        background:
+            radial-gradient(60rem 14rem at 0% 0%, color-mix(in srgb, var(--dr-blue) 10%, transparent), transparent 70%),
+            radial-gradient(40rem 14rem at 100% 0%, color-mix(in srgb, var(--dr-violet) 9%, transparent), transparent 70%),
+            var(--dr-surface);
+        box-shadow: var(--dr-shadow);
+
+        .o_data_remove_stat {
+            box-shadow: none;
+            background-color: color-mix(in srgb, var(--dr-surface) 80%, transparent);
+        }
+    }
+
+    .o_data_remove_notice,
+    .o_data_remove_busy {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.75rem;
+        margin-bottom: 1rem;
+        padding: 0.75rem 1rem;
+        border-radius: 0.875rem;
+        font-size: 0.875rem;
+    }
+
+    .o_data_remove_notice {
+        border: 1px solid color-mix(in srgb, var(--dr-danger) 28%, transparent);
+        background-color: color-mix(in srgb, var(--dr-danger) 6%, var(--dr-surface));
+    }
+
+    .o_data_remove_notice_icon {
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: 50%;
+        color: var(--dr-danger);
+        background-color: color-mix(in srgb, var(--dr-danger) 14%, transparent);
+    }
+
+    .o_data_remove_notice_link {
+        color: var(--dr-danger);
+        font-weight: 500;
+        text-decoration: none;
+    }
+
+    .o_data_remove_busy {
+        align-items: center;
+        border: 1px solid #{rgba($warning, 0.4)};
+        background-color: #{rgba($warning, 0.1)};
+    }
+
+    // toolbar stays at the top while scrolling the cards
+    .o_data_remove_toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.625rem;
+        margin: 0 -0.25rem 1.25rem;
+        padding: 0.625rem 0.25rem;
+        background-color: color-mix(in srgb, var(--dr-page) 88%, transparent);
+        backdrop-filter: blur(8px);
+    }
+
+    .o_data_remove_search {
+        position: relative;
+        flex: 1 1 16rem;
+        max-width: 26rem;
+
+        > i {
+            position: absolute;
+            top: 50%;
+            left: 0.9rem;
+            transform: translateY(-50%);
+            color: var(--dr-muted);
+        }
+
+        input {
+            padding-left: 2.4rem;
+            border-radius: 999px;
+            border-color: var(--dr-border);
+            background-color: var(--dr-surface);
+        }
+    }
+
+    .o_data_remove_nav {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.25rem;
+    }
+
+    .o_data_remove_nav_link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.45rem;
+        padding: 0.3rem 0.7rem;
+        border-radius: 999px;
+        font-size: 0.8125rem;
+        color: var(--dr-muted);
+        text-decoration: none;
+
+        .o_data_remove_dot {
+            width: 0.5rem;
+            height: 0.5rem;
+            box-shadow: none;
+        }
+
+        &:hover {
+            color: inherit;
+            background-color: var(--dr-track);
+        }
+    }
+
+    .o_data_remove_footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        gap: 0.5rem;
+        padding-top: 1rem;
+        border-top: 1px solid var(--dr-border);
+        font-size: 0.8125rem;
+        color: var(--dr-muted);
+    }
+}
+
+// shared by the page and the dialogs ------------------------------------
+.o_data_remove {
+    .o_data_remove_empty {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        padding: 1rem 1.25rem;
+        border: 1px dashed var(--dr-border);
+        border-radius: var(--dr-radius);
+        font-size: 0.875rem;
+        color: var(--dr-muted);
+        background-color: color-mix(in srgb, var(--dr-surface) 60%, transparent);
+
+        > i {
+            font-size: 1.1rem;
+            color: var(--dr-accent);
+        }
+    }
+
+    // pill toggle (chips you click)
+    .o_data_remove_toggle {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        padding: 0.35rem 0.85rem;
+        border: 1px solid var(--dr-border);
+        border-radius: 999px;
+        font-size: 0.8125rem;
+        font-weight: 500;
+        color: inherit;
+        background-color: var(--dr-surface);
+        transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+
+        &:hover {
+            border-color: color-mix(in srgb, var(--dr-accent) 45%, var(--dr-border));
+        }
+
+        &.active {
+            color: var(--dr-accent);
+            border-color: color-mix(in srgb, var(--dr-accent) 55%, transparent);
+            background-color: color-mix(in srgb, var(--dr-accent) 11%, var(--dr-surface));
+        }
+    }
+
+    .o_data_remove_btn_lg {
+        padding: 0.45rem 1rem;
+
+        &.o_data_remove_btn_icon {
+            width: 2.5rem;
+            height: 2.5rem;
+            padding: 0;
+        }
+    }
+
+    .o_data_remove_btn_solid_danger {
+        display: inline-flex;
+        align-items: center;
+        padding: 0.45rem 1.1rem;
+        border: 0;
+        border-radius: 999px;
+        font-weight: 600;
+        color: #fff;
+        background-color: var(--dr-danger);
+        box-shadow: 0 6px 16px -8px color-mix(in srgb, var(--dr-danger) 80%, transparent);
+        transition: filter 0.15s ease, box-shadow 0.15s ease;
+
+        &:hover:not(:disabled) {
+            color: #fff;
+            filter: brightness(0.93);
+            box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--dr-danger) 90%, transparent);
+        }
+
+        &:disabled {
+            color: #fff;
+            opacity: 0.45;
+            box-shadow: none;
+        }
+    }
+
+    .o_data_remove_btn_count {
+        margin-left: 0.5rem;
+        padding: 0.05rem 0.5rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        font-variant-numeric: tabular-nums;
+        background-color: color-mix(in srgb, currentColor 18%, transparent);
+    }
+
+    .form-check-input:checked {
+        background-color: var(--dr-accent);
+        border-color: var(--dr-accent);
+    }
+}
+
+// dialogs ---------------------------------------------------------------
+.modal-content.o_data_remove_dialog {
+    overflow: hidden;
+    border: 0;
+    border-radius: 1.25rem;
+    box-shadow: 0 30px 60px -20px rgba(16, 24, 40, 0.35);
+
+    .modal-header {
+        padding: 1rem 1.5rem;
+        border-bottom: 1px solid var(--dr-border);
+
+        .modal-title {
+            font-weight: 600;
+        }
+    }
+
+    .modal-footer {
+        padding: 0.875rem 1.5rem;
+        border-top: 1px solid var(--dr-border);
+        background-color: color-mix(in srgb, var(--dr-track) 35%, var(--dr-surface));
+    }
+
+    .o_data_remove_dialog_footer {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        width: 100%;
+        margin: 0;
+    }
+}
+
+// filter dialog
+.o_data_remove_filter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 22rem;
+    min-height: 100%;
+
+    @include media-breakpoint-down(lg) {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .o_data_remove_filter_main {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        padding: 1.5rem;
+    }
+
+    .o_data_remove_filter_intro {
+        display: flex;
+        align-items: center;
+        gap: 0.875rem;
+        padding-bottom: 1.25rem;
+        border-bottom: 1px solid var(--dr-border);
+    }
+
+    .o_data_remove_step_head {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+        font-weight: 600;
+
+        > i {
+            width: 1.1rem;
+            text-align: center;
+            color: var(--dr-accent);
+        }
+    }
+
+    .o_data_remove_hint {
+        margin-left: auto;
+        font-size: 0.75rem;
+        font-weight: 400;
+        color: var(--dr-muted);
+    }
+
+    .o_data_remove_step > .o_data_remove_hint {
+        margin-left: 0;
+    }
+
+    // segmented control of the quick dates
+    .o_data_remove_segmented {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 2px;
+        padding: 3px;
+        border-radius: 999px;
+        background-color: var(--dr-track);
+
+        button {
+            padding: 0.35rem 0.85rem;
+            border: 0;
+            border-radius: 999px;
+            font-size: 0.8125rem;
+            color: var(--dr-muted);
+            background: transparent;
+            transition: background-color 0.15s ease, color 0.15s ease;
+
+            &:hover {
+                color: inherit;
+            }
+
+            &.active {
+                font-weight: 600;
+                color: var(--dr-accent);
+                background-color: var(--dr-surface);
+                box-shadow: 0 1px 3px rgba(16, 24, 40, 0.12);
+            }
+        }
+    }
+
+    .o_data_remove_daterange {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-end;
+        gap: 0.75rem;
+        margin-top: 0.875rem;
+
+        > i {
+            padding-bottom: 0.6rem;
+        }
+    }
+
+    .o_data_remove_field {
+        display: flex;
+        flex-direction: column;
+        gap: 0.25rem;
+        font-size: 0.75rem;
+        color: var(--dr-muted);
+
+        input {
+            min-width: 11rem;
+            border-radius: 0.625rem;
+            border-color: var(--dr-border);
+            color: $body-color;
+        }
+    }
+
+    .o_data_remove_error {
+        margin-top: 0.5rem;
+        font-size: 0.8125rem;
+        color: var(--dr-danger);
+    }
+
+    .o_data_remove_chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        max-height: 9.5rem;
+        overflow-y: auto;
+    }
+
+    .o_data_remove_switches {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .o_data_remove_switch_row {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+        margin: 0;
+        padding: 0.7rem 0.9rem;
+        border: 1px solid var(--dr-border);
+        border-radius: 0.75rem;
+        font-size: 0.875rem;
+        cursor: pointer;
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+
+        &.active {
+            border-color: color-mix(in srgb, var(--dr-accent) 50%, transparent);
+            background-color: color-mix(in srgb, var(--dr-accent) 7%, var(--dr-surface));
+        }
+    }
+
+    // preview column, kept in view while the filters scroll
+    .o_data_remove_filter_preview {
+        position: sticky;
+        top: 0;
+        align-self: start;
+        padding: 1.5rem;
+        border-left: 1px solid var(--dr-border);
+        background-color: color-mix(in srgb, var(--dr-accent) 4%, var(--dr-surface));
+
+        @include media-breakpoint-down(lg) {
+            position: static;
+            border-left: 0;
+            border-top: 1px solid var(--dr-border);
+        }
+    }
+
+    .o_data_remove_preview_total {
+        display: flex;
+        align-items: baseline;
+        gap: 0.4rem;
+        margin: 0.35rem 0 1rem;
+
+        .o_data_remove_total {
+            font-size: 2.5rem;
+            color: var(--dr-danger);
+        }
+    }
+
+    .o_data_remove_preview_block {
+        margin-bottom: 0.75rem;
+        padding: 0.875rem 1rem;
+        border: 1px solid var(--dr-border);
+        border-radius: 0.875rem;
+        background-color: var(--dr-surface);
+    }
+
+    .o_data_remove_preview_title {
+        margin-bottom: 0.625rem;
+        font-size: 0.75rem;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        color: var(--dr-muted);
+    }
+
+    .o_data_remove_notes {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin-top: 1rem;
+        font-size: 0.78rem;
+        color: var(--dr-muted);
+
+        > div {
+            display: flex;
+            gap: 0.5rem;
+
+            > i {
+                margin-top: 0.15rem;
+                color: var(--dr-accent);
+            }
+        }
+    }
+}
+
+.o_data_remove_log {
+    max-height: 60vh;
+    overflow: auto;
+    white-space: pre;
+    font-size: 0.8rem;
+}
+
+
+// colors of the dialogs: light tints of the accent of the card's section;
+// solid fills are darkened so that white text keeps a 4.5:1 contrast
+.modal-content.o_data_remove_dialog {
+    --dr-solid: color-mix(in srgb, var(--dr-accent) 74%, #000);
+
+    .modal-header {
+        border-bottom-color: color-mix(in srgb, var(--dr-accent) 20%, var(--dr-border));
+        background: linear-gradient(
+            100deg,
+            color-mix(in srgb, var(--dr-accent) 16%, var(--dr-surface)),
+            color-mix(in srgb, var(--dr-accent) 5%, var(--dr-surface))
+        );
+    }
+
+    .modal-footer {
+        border-top-color: color-mix(in srgb, var(--dr-accent) 16%, var(--dr-border));
+        background-color: color-mix(in srgb, var(--dr-accent) 6%, var(--dr-surface));
+    }
+
+    .form-control:focus {
+        border-color: color-mix(in srgb, var(--dr-accent) 60%, transparent);
+        box-shadow: 0 0 0 0.2rem color-mix(in srgb, var(--dr-accent) 20%, transparent);
+    }
+
+    .o_data_remove_toggle.active {
+        color: #fff;
+        border-color: var(--dr-solid);
+        background-color: var(--dr-solid);
+    }
+}
+
+.o_data_remove_filter {
+    .o_data_remove_filter_intro {
+        padding: 1rem 1.125rem;
+        border: 1px solid color-mix(in srgb, var(--dr-accent) 22%, var(--dr-border));
+        border-radius: var(--dr-radius);
+        background:
+            radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--dr-accent) 12%, transparent), transparent 60%),
+            color-mix(in srgb, var(--dr-accent) 8%, var(--dr-surface));
+
+        .o_data_remove_icon {
+            color: #fff;
+            background: linear-gradient(135deg, var(--dr-accent), var(--dr-solid));
+            box-shadow: 0 6px 14px -8px var(--dr-solid);
+        }
+    }
+
+    // each filter is a lightly tinted block
+    .o_data_remove_step {
+        padding: 1rem 1.125rem;
+        border: 1px solid color-mix(in srgb, var(--dr-accent) 14%, var(--dr-border));
+        border-radius: var(--dr-radius);
+        background-color: color-mix(in srgb, var(--dr-accent) 4%, var(--dr-surface));
+    }
+
+    .o_data_remove_step_icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.75rem;
+        height: 1.75rem;
+        border-radius: 0.5rem;
+        color: var(--dr-accent);
+        background-color: color-mix(in srgb, var(--dr-accent) 16%, var(--dr-surface));
+    }
+
+    .o_data_remove_segmented {
+        background-color: color-mix(in srgb, var(--dr-accent) 12%, var(--dr-surface));
+
+        button.active {
+            color: #fff;
+            background-color: var(--dr-solid);
+            box-shadow: 0 4px 10px -6px var(--dr-solid);
+        }
+    }
+
+    .o_data_remove_toggle {
+        background-color: var(--dr-surface);
+    }
+
+    .o_data_remove_switch_row {
+        background-color: var(--dr-surface);
+
+        &.active {
+            border-color: color-mix(in srgb, var(--dr-accent) 55%, transparent);
+            background-color: color-mix(in srgb, var(--dr-accent) 12%, var(--dr-surface));
+        }
+
+        .o_data_remove_chip {
+            color: var(--dr-accent);
+            background-color: color-mix(in srgb, var(--dr-accent) 13%, var(--dr-surface));
+        }
+    }
+
+    .o_data_remove_filter_preview {
+        border-left-color: color-mix(in srgb, var(--dr-accent) 20%, var(--dr-border));
+        background: linear-gradient(
+            180deg,
+            color-mix(in srgb, var(--dr-accent) 13%, var(--dr-surface)),
+            color-mix(in srgb, var(--dr-accent) 5%, var(--dr-surface))
+        );
+
+        @include media-breakpoint-down(lg) {
+            border-top-color: color-mix(in srgb, var(--dr-accent) 20%, var(--dr-border));
+        }
+    }
+
+    .o_data_remove_preview_block {
+        border-color: color-mix(in srgb, var(--dr-accent) 16%, var(--dr-border));
+
+        .o_data_remove_track {
+            background-color: color-mix(in srgb, var(--dr-accent) 14%, transparent);
+        }
+    }
+
+    .o_data_remove_preview_title {
+        color: var(--dr-accent);
+    }
+}
+
+// preset cards: what the preset deletes, as label / value rows
+.o_data_remove {
+    .o_data_remove_details {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        margin: 1rem 0 0;
+        padding: 0.75rem 0.875rem;
+        border-radius: 0.75rem;
+        background-color: color-mix(in srgb, var(--dr-surface) 65%, transparent);
+        border: 1px solid color-mix(in srgb, var(--dr-accent) 14%, var(--dr-border));
+    }
+
+    .o_data_remove_detail {
+        display: grid;
+        grid-template-columns: 7.5rem minmax(0, 1fr);
+        gap: 0.75rem;
+        font-size: 0.8125rem;
+
+        dt {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            margin: 0;
+            font-weight: 400;
+            color: var(--dr-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+
+            > i {
+                width: 1rem;
+                text-align: center;
+                color: var(--dr-accent);
+            }
+        }
+
+        dd {
+            margin: 0;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+    }
+
+    .o_data_remove_preset_meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem 1rem;
+        margin-top: 0.875rem;
+        font-size: 0.78rem;
+        color: var(--dr-muted);
+
+        i {
+            margin-right: 0.35rem;
+            color: var(--dr-accent);
+        }
+    }
+}
+
+// small "open the list" button of a table row (cards and filter preview)
+.o_data_remove {
+    .o_data_remove_row_btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 1.5rem;
+        height: 1.5rem;
+        padding: 0;
+        border: 1px solid transparent;
+        border-radius: 0.4rem;
+        font-size: 0.75rem;
+        color: var(--dr-accent);
+        background-color: color-mix(in srgb, var(--dr-accent) 10%, transparent);
+        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+
+        &:hover:not(:disabled) {
+            color: #fff;
+            background-color: color-mix(in srgb, var(--dr-accent) 74%, #000);
+        }
+
+        &:focus-visible {
+            outline: 2px solid var(--dr-accent);
+            outline-offset: 1px;
+        }
+
+        &:disabled {
+            opacity: 0.35;
+            cursor: default;
+        }
+    }
+
+    .o_data_remove_rows li.o_data_remove_excluded label,
+    .o_data_remove_rows li.o_data_remove_excluded .o_data_remove_num {
+        color: var(--dr-muted);
+        text-decoration: line-through;
+    }
+}
+
+// tables locked because they must be deleted with a checked table
+.o_data_remove {
+    .o_data_remove_lock {
+        font-size: 0.75em;
+        color: var(--dr-accent);
+    }
+
+    .o_data_remove_lock_note {
+        margin-left: 0.35rem;
+        font-size: 0.75rem;
+        color: var(--dr-muted);
+    }
+
+    .form-check-input:disabled:checked {
+        opacity: 0.75;
+    }
+}
+
+// preset forms (Presets menu and the dashboard's edit dialog)
+.o_form_view.o_data_remove_preset_form,
+.o_data_remove_preset_form {
+    .o_data_remove_details {
+        width: 100%;
+        margin-top: 0;
+    }
+}
+
+.o_data_remove_preset_dialog {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    .o_data_remove_pf_head {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 1rem 1.125rem;
+        border: 1px solid color-mix(in srgb, var(--dr-accent) 22%, var(--dr-border));
+        border-radius: var(--dr-radius);
+        background:
+            radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--dr-accent) 12%, transparent), transparent 60%),
+            color-mix(in srgb, var(--dr-accent) 8%, var(--dr-surface));
+
+        .o_data_remove_icon {
+            color: #fff;
+            background: linear-gradient(135deg, var(--dr-accent), color-mix(in srgb, var(--dr-accent) 74%, #000));
+        }
+
+        .o_data_remove_eyebrow {
+            display: block;
+            margin-bottom: 0.15rem;
+        }
+    }
+
+    .o_data_remove_pf_name input {
+        font-size: 1.25rem;
+        font-weight: 600;
+        padding-left: 0;
+        border: 0;
+        border-bottom: 1px dashed color-mix(in srgb, var(--dr-accent) 40%, var(--dr-border));
+        border-radius: 0;
+        background: transparent;
+    }
+
+    .o_data_remove_pf_section {
+        padding: 1rem 1.125rem;
+        border: 1px solid color-mix(in srgb, var(--dr-accent) 14%, var(--dr-border));
+        border-radius: var(--dr-radius);
+        background-color: color-mix(in srgb, var(--dr-accent) 4%, var(--dr-surface));
+    }
+
+    .o_data_remove_pf_title {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+        margin-bottom: 0.75rem;
+        font-weight: 600;
+
+        > i {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 1.75rem;
+            height: 1.75rem;
+            border-radius: 0.5rem;
+            color: var(--dr-accent);
+            background-color: color-mix(in srgb, var(--dr-accent) 16%, var(--dr-surface));
+        }
+    }
+
+    .o_data_remove_pf_row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+
+        label {
+            margin: 0;
+            font-weight: 400;
+        }
+
+        .o_field_widget {
+            width: auto;
+            margin: 0;
+        }
+    }
+
+    .o_data_remove_pf_number input {
+        width: 5rem;
+        text-align: right;
+    }
+
+    .o_data_remove_pf_select select {
+        width: auto;
+    }
+
+    .o_data_remove_pf_date input {
+        width: 11rem;
+    }
+
+    .o_data_remove_pf_warning {
+        display: flex;
+        gap: 0.5rem;
+        margin-top: 0.75rem;
+        padding: 0.6rem 0.8rem;
+        border-radius: 0.625rem;
+        font-size: 0.8125rem;
+        color: $body-color;
+        background-color: #{rgba($warning, 0.14)};
+
+        > i {
+            margin-top: 0.15rem;
+            color: #{$warning};
+        }
+    }
+
+    .o_data_remove_hint {
+        font-size: 0.75rem;
+        color: var(--dr-muted);
+    }
+}
+
+// run preset dialog (and the header / preview of the "Delete all" dialog)
+.o_data_remove_run,
+.o_data_remove_checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    .o_data_remove_run_head {
+        display: flex;
+        align-items: center;
+        gap: 0.875rem;
+        padding: 1rem 1.125rem;
+        border: 1px solid color-mix(in srgb, var(--dr-accent) 22%, var(--dr-border));
+        border-radius: var(--dr-radius);
+        background:
+            radial-gradient(120% 120% at 100% 0%, color-mix(in srgb, var(--dr-accent) 12%, transparent), transparent 60%),
+            color-mix(in srgb, var(--dr-accent) 8%, var(--dr-surface));
+
+        .o_data_remove_icon {
+            color: #fff;
+            background: linear-gradient(135deg, var(--dr-accent), color-mix(in srgb, var(--dr-accent) 74%, #000));
+        }
+    }
+
+    .o_data_remove_run_preview {
+        padding: 1rem 1.125rem;
+        border: 1px solid color-mix(in srgb, var(--dr-danger) 22%, var(--dr-border));
+        border-radius: var(--dr-radius);
+        background-color: color-mix(in srgb, var(--dr-danger) 4%, var(--dr-surface));
+
+        .o_data_remove_eyebrow {
+            color: var(--dr-danger);
+        }
+
+        .o_data_remove_preview_total {
+            display: flex;
+            align-items: baseline;
+            gap: 0.4rem;
+            margin: 0.25rem 0 0.875rem;
+
+            .o_data_remove_total {
+                font-size: 2.25rem;
+                color: var(--dr-danger);
+            }
+        }
+
+        .o_data_remove_track {
+            background-color: color-mix(in srgb, var(--dr-danger) 12%, transparent);
+        }
+
+        .o_data_remove_fill {
+            background-color: var(--dr-danger);
+        }
+    }
+
+    .o_data_remove_run_warning {
+        display: flex;
+        gap: 0.5rem;
+        padding: 0.65rem 0.85rem;
+        border-radius: 0.625rem;
+        font-size: 0.8125rem;
+        background-color: #{rgba($warning, 0.14)};
+
+        > i {
+            margin-top: 0.15rem;
+            color: #{$warning};
+        }
+    }
+
+    .o_data_remove_hint {
+        font-size: 0.78rem;
+        color: var(--dr-muted);
+    }
+}
+
+.o_data_remove .o_data_remove_partial_btn {
+    font-size: 0.75rem;
+    white-space: nowrap;
+    color: var(--dr-accent);
+}
+
+// filters of the list view: one row of chips per group, like the search panel
+.o_data_remove_filter .o_data_remove_filter_groups {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+
+    > .o_data_remove_chips + .o_data_remove_chips {
+        padding-top: 0.6rem;
+        border-top: 1px dashed color-mix(in srgb, var(--dr-accent) 18%, var(--dr-border));
+    }
+}
+
+// "Delete all" dialog: one row per table (or category)
+.o_data_remove_checklist {
+    .o_data_remove_items {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        max-height: 48vh;
+        overflow-y: auto;
+    }
+
+    .o_data_remove_item {
+        padding: 0.65rem 0.875rem;
+        border: 1px solid var(--dr-border);
+        border-radius: 0.75rem;
+        font-size: 0.875rem;
+        background-color: var(--dr-surface);
+        transition: background-color 0.15s ease, border-color 0.15s ease;
+
+        &.active {
+            border-color: color-mix(in srgb, var(--dr-accent) 45%, transparent);
+            background-color: color-mix(in srgb, var(--dr-accent) 7%, var(--dr-surface));
+        }
+
+        &.o_data_remove_zero:not(.active) {
+            color: var(--dr-muted);
+        }
+
+        label {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .o_data_remove_item_label {
+            font-weight: 500;
+        }
+
+        .o_data_remove_lock_note {
+            margin: 0.1rem 0 0;
+            font-size: 0.75rem;
+
+            > i {
+                margin-right: 0.3rem;
+                color: var(--dr-accent);
+            }
+        }
+
+        .o_data_remove_count_chip {
+            font-variant-numeric: tabular-nums;
+            color: var(--dr-accent);
+            background-color: color-mix(in srgb, var(--dr-accent) 12%, var(--dr-surface));
+        }
+
+        .o_data_remove_track {
+            margin-top: 0.5rem;
+            background-color: color-mix(in srgb, var(--dr-accent) 12%, transparent);
+        }
+    }
+
+    .o_data_remove_select_all {
+        flex-shrink: 0;
+        display: inline-flex;
+        gap: 2px;
+        padding: 3px;
+        border-radius: 999px;
+        background-color: color-mix(in srgb, var(--dr-accent) 12%, var(--dr-surface));
+
+        button {
+            padding: 0.25rem 0.75rem;
+            border: 0;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            color: var(--dr-muted);
+            background: transparent;
+
+            &.active {
+                font-weight: 600;
+                color: #fff;
+                background-color: color-mix(in srgb, var(--dr-accent) 74%, #000);
+            }
+        }
+    }
+
+    .o_data_remove_notes {
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+        font-size: 0.78rem;
+        color: var(--dr-muted);
+
+        > div {
+            display: flex;
+            gap: 0.5rem;
+
+            > i {
+                margin-top: 0.15rem;
+                color: var(--dr-accent);
+            }
+        }
+    }
+}
+
+.o_data_remove .o_data_remove_optional_note {
+    margin-left: 0.4rem;
+    padding: 0 0.4rem;
+    border-radius: 999px;
+    font-size: 0.7rem;
+    color: var(--dr-muted);
+    background-color: var(--dr-track);
+}

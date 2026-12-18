@@ -1,0 +1,5 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_data_remove_system,data.remove system,model_data_remove,base.group_system,1,1,1,1
+access_data_remove_records_system,data.remove.records system,model_data_remove_records,base.group_system,1,1,1,1
+access_data_remove_log_system,data.remove.log system,model_data_remove_log,base.group_system,1,0,0,1
+access_data_remove_preset_system,data.remove.preset system,model_data_remove_preset,base.group_system,1,1,1,1
