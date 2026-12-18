@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- auth_signup.fields is shared by the signup page and the reset password page. -->
+    <template id="auth_signup_fields" inherit_id="auth_signup.fields" name="Password Policy: live checklist">
+        <xpath expr="//div[hasclass('field-password')]" position="attributes">
+            <attribute name="class" add="position-relative" separator=" "/>
+        </xpath>
+        <xpath expr="//div[hasclass('field-password')]/div[hasclass('input-group')]" position="after">
+            <owl-component t-if="password_complexity_policy"
+                           name="password_complexity_checklist"
+                           t-att-props="json.dumps({'selector': 'input[name=password]', 'policy': password_complexity_policy})"/>
+        </xpath>
+        <xpath expr="//input[@name='password']" position="attributes">
+            <attribute name="aria-describedby">o_pcm_password_rules</attribute>
+        </xpath>
+    </template>
+</odoo>

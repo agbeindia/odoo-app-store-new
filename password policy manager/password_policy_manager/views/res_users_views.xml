@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Password Security page on the user form -->
+    <record id="view_users_form_password_policy" model="ir.ui.view">
+        <field name="name">res.users.form.password.policy</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//page[@name='page_security']" position="after">
+                <page string="Password Policy" name="page_password_policy" invisible="not id" groups="base.group_erp_manager">
+                    <group>
+                        <group>
+                            <field name="password_policy_state" widget="badge"
+                                   decoration-success="password_policy_state == 'ok'"
+                                   decoration-warning="password_policy_state == 'expiring'"
+                                   decoration-danger="password_policy_state in ('expired', 'reset')"/>
+                            <field name="password_last_change"/>
+                            <field name="password_expiry_date" invisible="not password_expiry_date"/>
+                            <field name="password_days_left" invisible="not password_expiry_date"/>
+                        </group>
+                        <group>
+                            <field name="password_reset_required"/>
+                            <field name="password_reset_requested_by_id" invisible="not password_reset_required"/>
+                            <field name="password_reset_requested_date" invisible="not password_reset_required"/>
+                        </group>
+                    </group>
+                    <div class="d-flex gap-2">
+                        <button name="action_force_password_reset" type="object" string="Force Password Change"
+                                class="btn-secondary" invisible="password_reset_required or password_policy_state == 'not_applicable'"
+                                confirm="This user will have to change the password before continuing to use Odoo. Continue?"/>
+                        <button name="action_cancel_password_reset" type="object" string="Cancel Forced Change"
+                                class="btn-secondary" invisible="not password_reset_required"/>
+                    </div>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_users_password_status_list" model="ir.ui.view">
+        <field name="name">res.users.list.password.status</field>
+        <field name="model">res.users</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <list string="Password Status" create="0" delete="0" edit="0" sample="1">
+                <header>
+                    <button name="action_force_password_reset" type="object" string="Force Password Change"
+                            confirm="The selected users will have to change their password before continuing to use Odoo. Continue?"/>
+                    <button name="action_cancel_password_reset" type="object" string="Cancel Forced Change"/>
+                </header>
+                <field name="name"/>
+                <field name="login"/>
+                <field name="password_user_type" string="Type"/>
+                <field name="password_last_change"/>
+                <field name="password_expiry_date"/>
+                <field name="password_days_left"/>
+                <field name="password_policy_state" widget="badge"
+                       decoration-success="password_policy_state == 'ok'"
+                       decoration-warning="password_policy_state == 'expiring'"
+                       decoration-danger="password_policy_state in ('expired', 'reset')"/>
+                <field name="password_reset_requested_by_id" optional="show"/>
+                <field name="password_reset_requested_date" optional="hide"/>
+                <field name="login_date" optional="show"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_users_password_status_search" model="ir.ui.view">
+        <field name="name">res.users.search.password.status</field>
+        <field name="model">res.users</field>
+        <field name="priority">100</field>
+        <field name="arch" type="xml">
+            <search string="Password Status">
+                <field name="name" filter_domain="['|', ('name', 'ilike', self), ('login', 'ilike', self)]"/>
+                <field name="company_ids" groups="base.group_multi_company"/>
+                <filter string="Compliant" name="filter_compliant" domain="[('password_policy_state', 'in', ['ok', 'expiring'])]"/>
+                <filter string="Expiring Soon" name="filter_expiring" domain="[('password_policy_state', '=', 'expiring')]"/>
+                <filter string="Expired" name="filter_expired" domain="[('password_policy_state', '=', 'expired')]"/>
+                <filter string="Change Required" name="filter_reset" domain="[('password_policy_state', '=', 'reset')]"/>
+                <separator/>
+                <filter string="Never Changed" name="filter_never_changed"
+                        domain="[('password_policy_state', '!=', 'not_applicable'), ('password_last_change', '=', False)]"/>
+                <separator/>
+                <filter string="Internal Users" name="filter_internal" domain="[('share', '=', False)]"/>
+                <filter string="Portal Users" name="filter_portal" domain="[('share', '=', True)]"/>
+                <separator/>
+                <filter string="In Policy Scope" name="filter_in_scope" domain="[('password_policy_state', '!=', 'not_applicable')]"/>
+                <filter string="Not Applicable" name="filter_not_applicable" domain="[('password_policy_state', '=', 'not_applicable')]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_res_users_password_status" model="ir.actions.act_window">
+        <field name="name">Password Status</field>
+        <field name="res_model">res.users</field>
+        <field name="view_mode">list,form</field>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_users_password_status_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('base.view_users_form')})]"/>
+        <field name="search_view_id" ref="view_users_password_status_search"/>
+        <field name="context">{'search_default_filter_in_scope': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No users found</p>
+            <p>Users the password policy applies to: active internal and portal users with a password.</p>
+        </field>
+    </record>
+
+    <record id="action_password_policy_dashboard" model="ir.actions.client">
+        <field name="name">Password Security</field>
+        <field name="tag">password_policy_manager.dashboard</field>
+    </record>
+</odoo>

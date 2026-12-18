@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="mail_template_password_expiry_reminder" model="mail.template">
+            <field name="name">Password Policy: Expiry Reminder</field>
+            <field name="model_id" ref="base.model_res_users"/>
+            <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+            <field name="partner_to">{{ object.partner_id.id }}</field>
+            <field name="subject">Your {{ object.company_id.name }} password expires in {{ ctx.get('password_days_left') }} day(s)</field>
+            <field name="description">Sent to users a few days before their password expires</field>
+            <field name="lang">{{ object.lang }}</field>
+            <field name="auto_delete" eval="True"/>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px; font-size: 13px;">
+    <p style="margin: 0px; padding: 0px;">
+        Hello <t t-out="object.name or ''">Marc Demo</t>,
+        <br/><br/>
+        Your password for <t t-out="object.company_id.name or ''">YourCompany</t>
+        (login <strong t-out="object.login or ''">marc.demo</strong>) expires in
+        <strong t-out="ctx.get('password_days_left') or ''">7</strong> day(s),
+        on <strong t-out="format_datetime(ctx.get('password_expiry_date'), tz=object.tz, dt_format='medium') or ''">05/30/2026</strong>.
+        <br/><br/>
+        Please change it before that date. After it expires you will have to choose a new password when you log in.
+    </p>
+    <div style="margin: 16px 0px 16px 0px;">
+        <a t-att-href="object.get_base_url() + '/web/password/change'"
+           style="background-color: #0F766E; padding: 8px 16px; text-decoration: none; color: #fff; border-radius: 5px; font-size: 13px;">
+            Change my password
+        </a>
+    </div>
+    <p style="margin: 0px; padding: 0px; color: #6b7280;">
+        If you did not expect this email, contact your administrator.
+    </p>
+</div>
+            </field>
+        </record>
+
+        <record id="mail_template_password_expired" model="mail.template">
+            <field name="name">Password Policy: Password Expired</field>
+            <field name="model_id" ref="base.model_res_users"/>
+            <field name="email_from">{{ (object.company_id.email_formatted or user.email_formatted) }}</field>
+            <field name="partner_to">{{ object.partner_id.id }}</field>
+            <field name="subject">Your {{ object.company_id.name }} password has expired</field>
+            <field name="description">Sent to users once their password has expired</field>
+            <field name="lang">{{ object.lang }}</field>
+            <field name="auto_delete" eval="True"/>
+            <field name="body_html" type="html">
+<div style="margin: 0px; padding: 0px; font-size: 13px;">
+    <p style="margin: 0px; padding: 0px;">
+        Hello <t t-out="object.name or ''">Marc Demo</t>,
+        <br/><br/>
+        Your password for <t t-out="object.company_id.name or ''">YourCompany</t>
+        (login <strong t-out="object.login or ''">marc.demo</strong>) has expired.
+        <br/><br/>
+        The next time you log in with your current password, you will be asked to choose a new one.
+    </p>
+    <div style="margin: 16px 0px 16px 0px;">
+        <a t-att-href="object.get_base_url() + '/web/login'"
+           style="background-color: #0F766E; padding: 8px 16px; text-decoration: none; color: #fff; border-radius: 5px; font-size: 13px;">
+            Log in
+        </a>
+    </div>
+    <p style="margin: 0px; padding: 0px; color: #6b7280;">
+        If you did not expect this email, contact your administrator.
+    </p>
+</div>
+            </field>
+        </record>
+    </data>
+</odoo>

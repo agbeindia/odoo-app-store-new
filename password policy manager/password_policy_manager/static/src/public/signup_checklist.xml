@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- Only visible while typing: once the field is left it would cover "Confirm Password". -->
+    <t t-name="password_policy_manager.SignupPasswordChecklist">
+        <div id="o_pcm_password_rules"
+             class="o_pcm_popover"
+             t-att-class="{'o_pcm_visible': state.focused}">
+            <div class="o_pcm_arrow"/>
+            <PasswordChecklist password="state.password" policy="props.policy"/>
+        </div>
+    </t>
+</templates>

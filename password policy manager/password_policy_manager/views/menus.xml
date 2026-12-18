@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_password_policy_root" name="Password Security"
+              parent="base.menu_users" sequence="40" groups="base.group_erp_manager"/>
+    <menuitem id="menu_password_policy_dashboard" name="Dashboard"
+              parent="menu_password_policy_root" action="action_password_policy_dashboard" sequence="1"/>
+    <menuitem id="menu_password_policy_status" name="Password Status"
+              parent="menu_password_policy_root" action="action_res_users_password_status" sequence="2"/>
+</odoo>

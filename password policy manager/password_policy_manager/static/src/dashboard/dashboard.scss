@@ -1,0 +1,48 @@
+// Part of AGBE India. See LICENSE file for full copyright and licensing details.
+.o_ppm_dashboard {
+    background-color: $o-webclient-background-color;
+
+    .o_ppm_card,
+    .o_ppm_panel {
+        background-color: $o-view-background-color;
+        border: 1px solid $border-color;
+        border-radius: 0.5rem;
+        padding: 1rem 1.25rem;
+    }
+    .o_ppm_card {
+        border-left-width: 4px;
+        transition: box-shadow 0.15s ease-in-out;
+        &:hover, &:focus-visible {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        }
+    }
+    .o_ppm_card_label {
+        font-weight: 500;
+        color: $text-muted;
+    }
+    .o_ppm_card_value {
+        font-size: 2rem;
+        font-weight: 600;
+        line-height: 1.2;
+        font-variant-numeric: tabular-nums;
+    }
+    .o_ppm_card_hint {
+        font-size: 0.8rem;
+        color: $text-muted;
+    }
+    .o_ppm_tone_neutral { border-left-color: $gray-500; }
+    .o_ppm_tone_success { border-left-color: $success; }
+    .o_ppm_tone_warning { border-left-color: $warning; }
+    .o_ppm_tone_danger  { border-left-color: $danger; }
+
+    .o_ppm_compliance {
+        font-size: 1.5rem;
+        font-weight: 600;
+        &.o_ppm_tone_success { color: $success; }
+        &.o_ppm_tone_warning { color: $warning; }
+        &.o_ppm_tone_danger  { color: $danger; }
+    }
+    .o_ppm_bar_success { background-color: $success; }
+    .o_ppm_bar_warning { background-color: $warning; }
+    .o_ppm_bar_danger  { background-color: $danger; }
+}

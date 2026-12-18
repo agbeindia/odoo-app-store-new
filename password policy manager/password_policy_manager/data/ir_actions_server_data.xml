@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_server_force_password_reset" model="ir.actions.server">
+        <field name="name">Force Password Change</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="binding_model_id" ref="base.model_res_users"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[(4, ref('base.group_erp_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_force_password_reset()</field>
+    </record>
+    <record id="action_server_cancel_password_reset" model="ir.actions.server">
+        <field name="name">Cancel Forced Password Change</field>
+        <field name="model_id" ref="base.model_res_users"/>
+        <field name="binding_model_id" ref="base.model_res_users"/>
+        <field name="binding_view_types">list,form</field>
+        <field name="group_ids" eval="[(4, ref('base.group_erp_manager'))]"/>
+        <field name="state">code</field>
+        <field name="code">action = records.action_cancel_password_reset()</field>
+    </record>
+</odoo>

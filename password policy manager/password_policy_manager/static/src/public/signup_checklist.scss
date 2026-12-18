@@ -1,0 +1,42 @@
+// Floating card under the password field of the signup / reset password pages.
+.o_pcm_popover {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 20;
+    margin-top: 10px;
+    padding: 14px 16px 12px;
+    border: 1px solid rgba(15, 23, 42, 0.08);
+    border-radius: 14px;
+    background: var(--bs-body-bg, #fff);
+    color: var(--bs-body-color, #1f2937);
+    box-shadow: 0 12px 32px -8px rgba(15, 23, 42, 0.22), 0 2px 6px rgba(15, 23, 42, 0.06);
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px) scale(0.98);
+    transform-origin: top left;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+    pointer-events: none;
+
+    &.o_pcm_visible {
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s;
+    }
+
+    .o_pcm_arrow {
+        position: absolute;
+        top: -7px;
+        left: 22px;
+        width: 12px;
+        height: 12px;
+        background: inherit;
+        border-top: 1px solid rgba(15, 23, 42, 0.08);
+        border-left: 1px solid rgba(15, 23, 42, 0.08);
+        border-top-left-radius: 3px;
+        transform: rotate(45deg);
+    }
+}

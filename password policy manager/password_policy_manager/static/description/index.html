@@ -1,0 +1,196 @@
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="text-center" style="max-width: 900px; margin: 0 auto;">
+            <h1 style="color: #1e293b; font-weight: 700;">Password Policy Manager</h1>
+            <h3 style="color: #475569; font-weight: 400; margin-top: 8px;">
+                Password complexity rules with a live checklist, password expiry, reminders, forced password change,
+                password history and a security dashboard, for internal and portal users.
+            </h3>
+            <p style="color: #64748b; margin-top: 16px;">
+                Everything is off after installation and configured from General Settings.
+                Odoo 19 &middot; Community &amp; Enterprise &middot; LGPL-3 &middot; Free.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div style="max-width: 1100px; margin: 0 auto;">
+            <img src="banner.png" alt="Password Policy Manager" class="img-fluid"
+                 style="border-radius: 8px; box-shadow: 0 4px 16px rgba(15,23,42,0.08);"/>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="row" style="max-width: 1100px; margin: 0 auto;">
+            <div class="col-md-4" style="padding: 12px;">
+                <h4 style="color: #0f766e;">Password Complexity</h4>
+                <p>Minimum length, uppercase, lowercase, number and special character: choose the rules every new
+                   password must meet. Checked on the server, whatever way the password is set.</p>
+            </div>
+            <div class="col-md-4" style="padding: 12px;">
+                <h4 style="color: #0f766e;">Live Checklist</h4>
+                <p>While typing a new password, users see a progress bar and the rules still missing: on signup, reset
+                   password, the change password dialogs, the password change page and the portal.</p>
+            </div>
+            <div class="col-md-4" style="padding: 12px;">
+                <h4 style="color: #0f766e;">Admin Force Reset</h4>
+                <p>Select one or many users and choose <i>Force Password Change</i>. Odoo records who required the change
+                   and when. A temporary password you set for the user does not cancel it.</p>
+            </div>
+            <div class="col-md-4" style="padding: 12px;">
+                <h4 style="color: #0f766e;">Password Expiry</h4>
+                <p>Passwords stay valid for the number of days you choose. Switching expiry on starts a new period for
+                   everyone, so nobody is locked out the day you enable it.</p>
+            </div>
+            <div class="col-md-4" style="padding: 12px;">
+                <h4 style="color: #0f766e;">Expiry Warnings</h4>
+                <p>Before the password expires (for example 7, 3 and 1 days before), users see a reminder page after
+                   logging in and receive a reminder email. One more email is sent when it has expired.</p>
+            </div>
+            <div class="col-md-4" style="padding: 12px;">
+                <h4 style="color: #0f766e;">Forced Password Change</h4>
+                <p>An expired password, or a change required by an administrator, sends the user to a change password
+                   page. Nothing else in Odoo opens until the password is changed, including sessions that were already open.</p>
+            </div>
+            <div class="col-md-4" style="padding: 12px;">
+                <h4 style="color: #0f766e;">Password History</h4>
+                <p>Users cannot reuse their last N passwords (1 to 24). Only password hashes are kept, never the passwords
+                   themselves, and they are deleted when you switch the feature off.</p>
+            </div>
+            <div class="col-md-4" style="padding: 12px;">
+                <h4 style="color: #0f766e;">Security Dashboard</h4>
+                <p>Users in scope, compliant, expiring soon, expired, change required, never changed and the compliance
+                   percentage. Click a card to open the matching users.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container" style="background-color: #f8fafc;">
+    <div class="oe_row oe_spaced">
+        <div style="max-width: 1100px; margin: 0 auto;">
+            <h2 class="text-center" style="color: #1e293b;">Password Security Dashboard</h2>
+            <p class="text-center" style="color: #64748b;">Settings &rarr; Users &amp; Companies &rarr; Password Security &rarr; Dashboard</p>
+            <img src="screenshot_dashboard.png" alt="Password Security dashboard" class="img-fluid"
+                 style="border-radius: 8px; border: 1px solid #e2e8f0; margin-top: 12px;"/>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div style="max-width: 1100px; margin: 0 auto;">
+            <h2 class="text-center" style="color: #1e293b;">Password Status of every user</h2>
+            <p class="text-center" style="color: #64748b;">
+                Filter by Compliant, Expiring Soon, Expired, Change Required, Never Changed, Internal or Portal.
+                Select users and use <i>Force Password Change</i> or <i>Cancel Forced Change</i>.
+            </p>
+            <img src="screenshot_password_status.png" alt="Password Status list" class="img-fluid"
+                 style="border-radius: 8px; border: 1px solid #e2e8f0; margin-top: 12px;"/>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container" style="background-color: #f8fafc;">
+    <div class="oe_row oe_spaced">
+        <div style="max-width: 1100px; margin: 0 auto;">
+            <h2 class="text-center" style="color: #1e293b;">Live password checklist</h2>
+            <div class="row" style="margin-top: 16px;">
+                <div class="col-md-4 text-center" style="padding: 12px;">
+                    <img src="screenshot_complexity_signup.png" alt="Checklist on signup" class="img-fluid"
+                         style="border-radius: 8px; border: 1px solid #e2e8f0;"/>
+                    <p style="margin-top: 8px;">Signup and reset password</p>
+                </div>
+                <div class="col-md-4 text-center" style="padding: 12px;">
+                    <img src="screenshot_complexity_own_password.png" alt="Checklist in the change password dialog" class="img-fluid"
+                         style="border-radius: 8px; border: 1px solid #e2e8f0;"/>
+                    <p style="margin-top: 8px;">Change password dialog in the backend</p>
+                </div>
+                <div class="col-md-4 text-center" style="padding: 12px;">
+                    <img src="screenshot_complexity_portal.png" alt="Checklist on the portal" class="img-fluid"
+                         style="border-radius: 8px; border: 1px solid #e2e8f0;"/>
+                    <p style="margin-top: 8px;">Portal security page</p>
+                </div>
+            </div>
+            <h2 class="text-center" style="color: #1e293b; margin-top: 32px;">What the user sees</h2>
+            <div class="row" style="margin-top: 16px;">
+                <div class="col-md-4 text-center" style="padding: 12px;">
+                    <img src="screenshot_warning_page.png" alt="Expiry warning" class="img-fluid"
+                         style="border-radius: 8px; border: 1px solid #e2e8f0;"/>
+                    <p style="margin-top: 8px;">Expiry warning after login, with <i>Remind me later</i></p>
+                </div>
+                <div class="col-md-4 text-center" style="padding: 12px;">
+                    <img src="screenshot_reset_page.png" alt="Change required by an administrator" class="img-fluid"
+                         style="border-radius: 8px; border: 1px solid #e2e8f0;"/>
+                    <p style="margin-top: 8px;">Change required by an administrator</p>
+                </div>
+                <div class="col-md-4 text-center" style="padding: 12px;">
+                    <img src="screenshot_expired_page_error.png" alt="Expired password" class="img-fluid"
+                         style="border-radius: 8px; border: 1px solid #e2e8f0;"/>
+                    <p style="margin-top: 8px;">Expired password, with a clear error message</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div style="max-width: 1100px; margin: 0 auto;">
+            <h2 class="text-center" style="color: #1e293b;">Configuration</h2>
+            <p class="text-center" style="color: #64748b;">Settings &rarr; General Settings &rarr; Password Policy</p>
+            <img src="screenshot_settings.png" alt="Settings" class="img-fluid"
+                 style="border-radius: 8px; border: 1px solid #e2e8f0; margin-top: 12px;"/>
+            <table class="table table-sm" style="margin-top: 24px; background-color: #ffffff;">
+                <thead>
+                    <tr><th>Setting</th><th>Default</th><th>Meaning</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>Password Complexity</td><td>Off</td><td>Check every new password against the rules below.</td></tr>
+                    <tr><td>Minimum length</td><td>8</td><td>Minimum number of characters.</td></tr>
+                    <tr><td>Uppercase / lowercase / number / special character</td><td>On</td><td>Characters every new password must contain.</td></tr>
+                    <tr><td>Password Expiry</td><td>Off</td><td>Passwords expire and must be changed.</td></tr>
+                    <tr><td>Valid for</td><td>90 days</td><td>How long a password stays valid.</td></tr>
+                    <tr><td>Warn</td><td>7,3,1</td><td>Days before expiry when users are reminded.</td></tr>
+                    <tr><td>Send Reminder Emails</td><td>On</td><td>Email on each warning day and once at expiry.</td></tr>
+                    <tr><td>Password History</td><td>Off</td><td>Refuse reuse of recent passwords.</td></tr>
+                    <tr><td>Remember last</td><td>5</td><td>How many previous passwords are refused (1 to 24).</td></tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container" style="background-color: #f8fafc;">
+    <div class="oe_row oe_spaced">
+        <div style="max-width: 1100px; margin: 0 auto;">
+            <h2 class="text-center" style="color: #1e293b;">Good to know</h2>
+            <ul style="margin-top: 16px; line-height: 1.8;">
+                <li>Applies to active internal and portal users with a password. Users without a password (for example
+                    portal users who have not signed up yet) and the system superuser are not concerned.</li>
+                <li>Every way of setting a password is covered: own password change, the administrator wizard, user creation,
+                    imports, the API, signup and password reset.</li>
+                <li>API logins with an expired password are refused; API keys keep working.</li>
+                <li>Existing passwords keep working when you switch the complexity rules on: they apply to new passwords.
+                    Combine them with expiry to have everybody move to a compliant password.</li>
+                <li>The live checklist on the portal security page comes with the small companion module
+                    <b>Password Policy Manager - Portal</b>, installed automatically together with Portal.</li>
+                <li>Periodic password expiry is a choice for your organisation's policy or audit requirements, so it stays
+                    optional. Strong passwords and two-factor authentication matter at least as much.</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="oe_container">
+    <div class="oe_row oe_spaced">
+        <div class="text-center" style="max-width: 900px; margin: 0 auto;">
+            <h3 style="color: #1e293b;">Need help?</h3>
+            <p style="color: #64748b;">Questions or feature requests: contact AGBE India through the Odoo Apps Store.</p>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Only on the first "New Password" field: the confirmation must be identical. -->
+    <template id="portal_my_security" inherit_id="portal.portal_my_security" name="Password Policy: live checklist">
+        <xpath expr="//input[@name='new1']/../.." position="attributes">
+            <attribute name="class" add="position-relative" separator=" "/>
+        </xpath>
+        <xpath expr="//input[@name='new1']/.." position="after">
+            <t t-set="password_complexity_policy" t-value="request.env['res.users'].get_password_complexity_policy()"/>
+            <!-- trim: the portal controller strips the new password before checking it -->
+            <owl-component t-if="password_complexity_policy['enabled']"
+                           name="password_complexity_checklist"
+                           t-att-props="json.dumps({'selector': 'input[name=new1]', 'policy': password_complexity_policy, 'trim': True})"/>
+        </xpath>
+        <xpath expr="//input[@name='new1']" position="attributes">
+            <attribute name="aria-describedby">o_pcm_password_rules</attribute>
+        </xpath>
+    </template>
+</odoo>

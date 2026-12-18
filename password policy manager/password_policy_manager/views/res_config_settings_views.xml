@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.password.policy.manager</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base_setup.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@name='users_setting_container']" position="after">
+                <block title="Password Policy" name="password_policy_setting_container" groups="base.group_system">
+                    <setting id="password_complexity_setting"
+                             string="Password Complexity"
+                             help="Every new password must meet these rules before Odoo accepts it. Existing passwords keep working.">
+                        <field name="password_complexity_enabled"/>
+                        <div class="content-group mt16" invisible="not password_complexity_enabled">
+                            <div class="d-flex align-items-baseline gap-2">
+                                <label for="password_min_length" string="Minimum length" class="o_light_label"/>
+                                <field name="password_min_length" class="oe_inline" style="width: 4rem;"/>
+                                <span class="text-muted">characters</span>
+                            </div>
+                            <div class="d-flex align-items-center mt8">
+                                <field name="password_require_uppercase"/>
+                                <label for="password_require_uppercase" string="Uppercase letter (A-Z)" class="o_light_label ms-2"/>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <field name="password_require_lowercase"/>
+                                <label for="password_require_lowercase" string="Lowercase letter (a-z)" class="o_light_label ms-2"/>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <field name="password_require_number"/>
+                                <label for="password_require_number" string="Number (0-9)" class="o_light_label ms-2"/>
+                            </div>
+                            <div class="d-flex align-items-center">
+                                <field name="password_require_special"/>
+                                <label for="password_require_special" string="Special character" class="o_light_label ms-2"/>
+                            </div>
+                            <div class="text-muted small mt8">
+                                Special characters are ASCII punctuation such as @ # $ % &amp; * ! _ - + = ?
+                                Spaces and accented letters do not count.
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="password_expiry_setting"
+                             string="Password Expiry"
+                             help="Passwords of internal and portal users expire and must be changed. Off by default.">
+                        <field name="password_expiry_enabled"/>
+                        <div class="content-group mt16" invisible="not password_expiry_enabled">
+                            <div class="d-flex align-items-baseline gap-2">
+                                <label for="password_expiry_days" string="Valid for" class="o_light_label"/>
+                                <field name="password_expiry_days" class="oe_inline" style="width: 4rem;"/>
+                                <span class="text-muted">days</span>
+                            </div>
+                            <div class="d-flex align-items-baseline gap-2 mt8">
+                                <label for="password_expiry_warning_days" string="Warn" class="o_light_label"/>
+                                <field name="password_expiry_warning_days" class="oe_inline" style="width: 6rem;" placeholder="7,3,1"/>
+                                <span class="text-muted">days before expiry</span>
+                            </div>
+                            <div class="d-flex align-items-center mt8">
+                                <field name="password_expiry_reminder_email"/>
+                                <label for="password_expiry_reminder_email" class="o_light_label ms-2"/>
+                            </div>
+                            <div class="text-muted small mt8">
+                                Enabling expiry starts a new period for everyone: no password expires at once.
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="password_history_setting"
+                             string="Password History"
+                             help="Users cannot reuse their recent passwords.">
+                        <field name="password_history_enabled"/>
+                        <div class="content-group mt16" invisible="not password_history_enabled">
+                            <div class="d-flex align-items-baseline gap-2">
+                                <label for="password_history_count" string="Remember last" class="o_light_label"/>
+                                <field name="password_history_count" class="oe_inline" style="width: 4rem;"/>
+                                <span class="text-muted">passwords</span>
+                            </div>
+                        </div>
+                    </setting>
+                    <setting id="password_policy_dashboard_setting"
+                             string="Password Security Dashboard"
+                             help="Expired, expiring and compliant users at a glance.">
+                        <div class="mt8">
+                            <button name="%(password_policy_manager.action_password_policy_dashboard)d" type="action"
+                                    string="Open Dashboard" icon="oi-arrow-right" class="btn-link"/>
+                        </div>
+                    </setting>
+                </block>
+            </xpath>
+        </field>
+    </record>
+</odoo>

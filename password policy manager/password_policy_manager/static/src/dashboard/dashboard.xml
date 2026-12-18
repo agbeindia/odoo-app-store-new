@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="password_policy_manager.Dashboard">
+        <div class="o_action o_ppm_dashboard h-100 overflow-auto">
+            <div class="container-fluid py-4 px-4" t-if="state.data">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-4">
+                    <h2 class="mb-0 me-auto">Password Security</h2>
+                    <button class="btn btn-secondary o_ppm_refresh" t-on-click="() => this.load()">
+                        <i class="fa fa-refresh me-1"/>Refresh
+                    </button>
+                    <button class="btn btn-secondary" t-on-click="() => this.openSettings()">
+                        <i class="fa fa-cog me-1"/>Settings
+                    </button>
+                </div>
+
+                <div class="alert alert-info d-flex align-items-center gap-2" t-if="!state.data.expiry_enabled" role="status">
+                    <i class="fa fa-info-circle"/>
+                    <span>Password expiry is off: no password expires. Turn it on in Settings if your policy requires it.</span>
+                </div>
+
+                <div class="row g-3 mb-4">
+                    <t t-foreach="cards" t-as="card" t-key="card.key">
+                        <div class="col-12 col-sm-6 col-xl-4 col-xxl-2">
+                            <button type="button" t-attf-class="o_ppm_card o_ppm_tone_{{card.tone}} w-100 text-start"
+                                    t-att-data-key="card.key" t-on-click="() => this.openList(card.filter)">
+                                <div class="o_ppm_card_label" t-out="card.label"/>
+                                <div class="o_ppm_card_value" t-out="card.value"/>
+                                <div class="o_ppm_card_hint" t-out="card.hint"/>
+                            </button>
+                        </div>
+                    </t>
+                </div>
+
+                <div class="o_ppm_panel mb-4">
+                    <div class="d-flex align-items-baseline justify-content-between mb-2">
+                        <h4 class="mb-0">Policy Compliance</h4>
+                        <span t-attf-class="o_ppm_compliance o_ppm_tone_{{complianceTone}}">
+                            <t t-out="state.data.compliance"/>%
+                        </span>
+                    </div>
+                    <div class="progress" style="height: 0.75rem;" role="progressbar"
+                         t-att-aria-valuenow="state.data.compliance" aria-valuemin="0" aria-valuemax="100">
+                        <div t-attf-class="progress-bar o_ppm_bar_{{complianceTone}}" t-attf-style="width: {{state.data.compliance}}%"/>
+                    </div>
+                    <div class="text-muted small mt-2">
+                        <t t-out="state.data.compliant"/> of <t t-out="state.data.total"/> users have a valid password and no required change.
+                    </div>
+                </div>
+
+                <div class="o_ppm_panel">
+                    <h4 class="mb-3">Active Policy</h4>
+                    <div class="row g-2 small">
+                        <div class="col-md-6 col-xl-auto pe-xl-4">
+                            <span class="text-muted">Password complexity: </span>
+                            <strong t-if="state.data.complexity_enabled">
+                                <t t-out="state.data.complexity_min_length"/>+ characters<t t-if="state.data.complexity_rules.length">, <t t-out="state.data.complexity_rules.join(' ')"/></t>
+                            </strong>
+                            <strong t-else="">off</strong>
+                        </div>
+                        <div class="col-md-6 col-xl-auto pe-xl-4">
+                            <span class="text-muted">Password expiry: </span>
+                            <strong t-if="state.data.expiry_enabled">every <t t-out="state.data.expiry_days"/> days</strong>
+                            <strong t-else="">off</strong>
+                        </div>
+                        <div class="col-md-6 col-xl-auto pe-xl-4">
+                            <span class="text-muted">Expiry warning: </span>
+                            <strong t-if="state.data.expiry_enabled"><t t-out="state.data.warning_days"/> days before</strong>
+                            <strong t-else="">off</strong>
+                        </div>
+                        <div class="col-md-6 col-xl-auto pe-xl-4">
+                            <span class="text-muted">Password history: </span>
+                            <strong t-if="state.data.history_enabled">last <t t-out="state.data.history_count"/> passwords</strong>
+                            <strong t-else="">off</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>
